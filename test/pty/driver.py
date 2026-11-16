@@ -177,6 +177,7 @@ def run(argv, steps, env, timeout=10, settle=0.15, cwd=None, tee=None, bg=None):
             os.chdir(cwd)
         os.execvpe(argv[0], argv, env)
     raw, mark, i, end = b"", 0, 0, time.time() + timeout
+    bg_answered = 0
     sink = open(tee, "wb", buffering=0) if tee else None
     screen = Screen(int(env.get("COLUMNS", "80")), int(env.get("LINES", "30")))
     seen_at = None
@@ -205,8 +206,12 @@ def run(argv, steps, env, timeout=10, settle=0.15, cwd=None, tee=None, bg=None):
             for _ in range(chunk.count(b"\x1b[6n")):
                 os.write(fd, b"\x1b[%d;%dR" % (screen.r + 1, screen.c + 1))
             # A background color query (OSC 11 with "?") gets the fake terminal's color (G-B4).
-            if bg is not None and b"\x1b]11;?" in chunk:
-                os.write(fd, b"\x1b]11;" + bg.encode() + b"\x1b\\")
+            # Counted over everything read so far: a query split across two reads was never
+            # answered, and the test waiting for the lux preselection then timed out at random.
+            if bg is not None:
+                while bg_answered < raw.count(b"\x1b]11;?"):
+                    os.write(fd, b"\x1b]11;" + bg.encode() + b"\x1b\\")
+                    bg_answered += 1
         def matches(want):
             if want.startswith("title:"):  # an OSC 0/2 window title, written whole on each change
                 return bool(re.search(rb"\x1b\][02];" + re.escape(want[6:].encode()) + rb"(?:\x07|\x1b\\)", raw[mark:]))
