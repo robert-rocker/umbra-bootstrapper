@@ -53,6 +53,12 @@ check "work stored, --profile personal: warns what changes" '[[ $(both XDG_CONFI
 check "work stored, UM_MODE=personal: switches and warns too" '[[ $(both XDG_CONFIG_HOME="$WORKCFG" UM_MODE=personal bash "$INSTALL" --dry-run --yes) == *"from the work profile to personal"*" profile=personal "* ]]'
 check "work stored, --profile work: no warning" '[[ $(both XDG_CONFIG_HOME="$WORKCFG" bash "$INSTALL" --dry-run --yes --profile work) != *"Switching"* ]]'
 
+# bootstrap.sh runs under set -euo pipefail: the helpers must not stop it on a first install.
+strict() { env -u UM_MODE XDG_CONFIG_HOME="$1" bash -c 'set -euo pipefail; source "$0/install/common.sh"; resolve_profile "$1"' "$ENV_DIR" "${2:-}" 2>/dev/null; }
+check "strict mode, nothing stored, no flag: personal, exit 0" '[ "$(strict "$NOCFG")" = personal ]'
+check "strict mode, nothing stored, --profile work: work, exit 0" '[ "$(strict "$NOCFG" work)" = work ]'
+check "strict mode, work stored, no flag: work, exit 0" '[ "$(strict "$WORKCFG")" = work ]'
+
 echo "# Umbra AI access (ADR 0018)"
 check "no access: Umbra AI left out of the defaults" '[[ $(dry UM_OS=ubuntu UM_IS_WSL=0 UM_AI_ACCESS=0 -- --yes) == *" components=$ALL skip= ai_access=0" ]]'
 check "no access: selecting it prints the reason and drops it" 'out=$(env UM_OS=ubuntu UM_IS_WSL=0 UM_AI_ACCESS=0 UM_SELECT=packages,umbra-ai bash "$INSTALL" --dry-run 2>&1) && [[ $out == *"Umbra AI is private"* && $out == *" components=packages skip="* ]]'

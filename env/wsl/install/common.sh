@@ -186,9 +186,17 @@ wsl_conf_merge() {
 is_tty() { [ -t 0 ] && [ -t 1 ]; }
 
 # stored_profile: the profile chezmoi stored on this machine (personal or work), or nothing.
+# Never fails: callers run under set -e and pipefail, and on a first install there is no file yet.
 stored_profile() {
-  sed -n 's/^[[:space:]]*profile[[:space:]]*=[[:space:]]*"\(personal\|work\)"[[:space:]]*$/\1/p' \
-    "${XDG_CONFIG_HOME:-$HOME/.config}/chezmoi/chezmoi.toml" 2>/dev/null | head -n 1
+  local file="${XDG_CONFIG_HOME:-$HOME/.config}/chezmoi/chezmoi.toml" line
+  [ -r "$file" ] || return 0
+  while IFS= read -r line; do
+    case "$line" in
+      *'profile = "work"'*) echo work; return 0 ;;
+      *'profile = "personal"'*) echo personal; return 0 ;;
+    esac
+  done <"$file"
+  return 0
 }
 
 # resolve_profile <given>: prints the profile to install with; messages go to stderr.
