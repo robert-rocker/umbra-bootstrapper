@@ -185,6 +185,32 @@ wsl_conf_merge() {
 
 is_tty() { [ -t 0 ] && [ -t 1 ]; }
 
+# stored_profile: the profile chezmoi stored on this machine (personal or work), or nothing.
+stored_profile() {
+  sed -n 's/^[[:space:]]*profile[[:space:]]*=[[:space:]]*"\(personal\|work\)"[[:space:]]*$/\1/p' \
+    "${XDG_CONFIG_HOME:-$HOME/.config}/chezmoi/chezmoi.toml" 2>/dev/null | head -n 1
+}
+
+# resolve_profile <given>: prints the profile to install with; messages go to stderr.
+# A machine installed as work stays work until the profile is named: with no --profile and no
+# UM_MODE, the stored profile wins over the default. Naming personal on a work machine is allowed
+# and says what changes (docs/philosophy.md, "Personal and work modes").
+resolve_profile() {
+  local given="${1:-}" stored
+  stored="$(stored_profile)"
+  if [ -z "$given" ]; then
+    if [ "$stored" = work ]; then
+      log_info "Keeping the work profile stored on this machine (pass --profile personal to switch)."
+    fi
+    echo "${stored:-personal}"
+    return 0
+  fi
+  if [ "$given" = personal ] && [ "$stored" = work ]; then
+    log_warn "Switching this machine from the work profile to personal: personal AI tools and accounts are allowed from now on, and work mode's limits no longer apply."
+  fi
+  echo "$given"
+}
+
 confirm() {
   local prompt="${1:-Continue?}"
   local default="${2:-y}"

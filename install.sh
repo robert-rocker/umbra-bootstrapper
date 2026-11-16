@@ -74,6 +74,8 @@ fi
 # common.sh sets its own SCRIPT_DIR; keep the bootstrapper root separately.
 BOOT_ROOT="$SCRIPT_DIR"
 export UM_ENV_DIR="$BOOT_ROOT/env/wsl"
+# common.sh defaults UM_MODE to personal; keep what the caller actually set.
+profile_env="${UM_MODE:-}"
 # shellcheck source=env/wsl/install/common.sh
 source "$UM_ENV_DIR/install/common.sh"
 # shellcheck source=env/wsl/install/selector.sh
@@ -82,7 +84,7 @@ source "$UM_ENV_DIR/install/selector.sh"
 # ---------------------------------------------------------------------------
 # Flags
 # ---------------------------------------------------------------------------
-explicit=0 yes=0 dry_run=0 profile="${UM_MODE:-}" comps="" skip="${UM_SKIP:-}"
+explicit=0 yes=0 dry_run=0 profile="$profile_env" comps="" skip="${UM_SKIP:-}"
 pass=()
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -133,8 +135,10 @@ if [ "$interactive" = 1 ] && [ "$dry_run" = 0 ]; then
   exit "$rc"
 fi
 
-# Without the TUI (flags, no terminal, --dry-run): profile from the flag, UM_MODE, or personal.
-[ -n "$profile" ] || profile=personal
+# Without the TUI (flags, no terminal, --dry-run): profile from the flag or UM_MODE; otherwise the
+# one stored on this machine, so a work machine stays work; otherwise personal.
+profile="$(resolve_profile "$profile")"
+export UM_PROFILE_RESOLVED=1
 
 # ---------------------------------------------------------------------------
 # Selection → --components

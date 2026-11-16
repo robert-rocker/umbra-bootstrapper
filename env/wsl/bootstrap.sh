@@ -175,13 +175,18 @@ else
 fi
 export UM_ENABLE_K8S
 
-# Profile: --profile/UM_MODE if given; otherwise chezmoi asks once (or personal without a terminal).
+# Profile: --profile/UM_MODE if given; otherwise chezmoi asks once on a terminal (it keeps a stored
+# answer), and without one the stored profile is kept, or personal on a first install. A machine
+# installed as work never becomes personal unless the profile is named (resolve_profile).
 if [ -z "$profile_given" ]; then
   if [ "$UM_NONINTERACTIVE" = "1" ] || ! is_tty; then
-    export UM_MODE=personal
+    UM_MODE="$(resolve_profile "")"
+    export UM_MODE
   else
     unset UM_MODE
   fi
+elif [ "${UM_PROFILE_RESOLVED:-0}" != 1 ]; then
+  resolve_profile "$profile_given" >/dev/null
 fi
 
 bash "$UM_ENV_DIR/install/chezmoi.sh" --run

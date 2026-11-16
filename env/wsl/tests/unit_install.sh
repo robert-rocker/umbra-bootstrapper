@@ -17,9 +17,15 @@ dry() {
   local envs=()
   while [ "$1" != -- ]; do envs+=("$1"); shift; done
   shift
+  # XDG_CONFIG_HOME: an empty directory, so a profile stored on this machine never leaks in.
   env -u DISPLAY -u WAYLAND_DISPLAY -u XDG_CURRENT_DESKTOP -u UM_MODE -u UM_SELECT -u UM_SKIP \
-    UM_AI_ACCESS=1 "${envs[@]}" bash "$INSTALL" --dry-run "$@" 2>/dev/null | tail -n 1
+    UM_AI_ACCESS=1 XDG_CONFIG_HOME="$NOCFG" "${envs[@]}" bash "$INSTALL" --dry-run "$@" 2>/dev/null | tail -n 1
 }
+NOCFG=$(mktemp -d)
+WORKCFG=$(mktemp -d)
+mkdir -p "$WORKCFG/chezmoi"
+printf 'sourceDir = "/x"\n\n[data]\n    os = "wsl-ubuntu"\n    profile = "work"\n    shell = "zsh"\n' >"$WORKCFG/chezmoi/chezmoi.toml"
+trap 'rm -rf "$NOCFG" "$WORKCFG"' EXIT
 ALL="packages,shell,prompt,nvim,k8s,zellij,lang,fastfetch"
 AI="ai-cli,ai-standard,um,vault,ollama"
 
@@ -36,6 +42,16 @@ check "native with a desktop session: desktop pieces added" '[[ $(dry UM_OS=ubun
 check "Omarchy: tools, shell, prompt, Umbra AI only (ADR 0011)" '[[ $(dry UM_OS=omarchy UM_IS_WSL=0 -- --yes) == *" components=packages,shell,prompt,$AI "* ]]'
 check "WSL with a desktop session: still no desktop pieces" '[[ $(dry UM_OS=arch UM_IS_WSL=1 DISPLAY=:0 -- --yes) != *desktop* ]]'
 check "work profile keeps the same items (limits are in the phases)" '[[ $(dry UM_OS=ubuntu UM_IS_WSL=1 -- --yes --profile work) == *" profile=work components=$ALL,wsl,$AI "* ]]'
+
+echo "# the stored profile (work never flips to personal on its own)"
+both() { env -u UM_MODE UM_OS=ubuntu UM_IS_WSL=0 UM_AI_ACCESS=1 "$@" 2>&1; }
+check "nothing stored, no flag: personal" '[[ $(dry UM_OS=ubuntu UM_IS_WSL=0 -- --yes) == *" profile=personal "* ]]'
+check "work stored, no flag: stays work" '[[ $(dry UM_OS=ubuntu UM_IS_WSL=0 XDG_CONFIG_HOME="$WORKCFG" -- --yes) == *" profile=work "* ]]'
+check "work stored, no flag: says where the profile came from" '[[ $(both XDG_CONFIG_HOME="$WORKCFG" bash "$INSTALL" --dry-run --yes) == *"Keeping the work profile"* ]]'
+check "work stored, --profile personal: switches" '[[ $(dry UM_OS=ubuntu UM_IS_WSL=0 XDG_CONFIG_HOME="$WORKCFG" -- --yes --profile personal) == *" profile=personal "* ]]'
+check "work stored, --profile personal: warns what changes" '[[ $(both XDG_CONFIG_HOME="$WORKCFG" bash "$INSTALL" --dry-run --yes --profile personal) == *"Switching this machine from the work profile to personal"* ]]'
+check "work stored, UM_MODE=personal: switches and warns too" '[[ $(both XDG_CONFIG_HOME="$WORKCFG" UM_MODE=personal bash "$INSTALL" --dry-run --yes) == *"from the work profile to personal"*" profile=personal "* ]]'
+check "work stored, --profile work: no warning" '[[ $(both XDG_CONFIG_HOME="$WORKCFG" bash "$INSTALL" --dry-run --yes --profile work) != *"Switching"* ]]'
 
 echo "# Umbra AI access (ADR 0018)"
 check "no access: Umbra AI left out of the defaults" '[[ $(dry UM_OS=ubuntu UM_IS_WSL=0 UM_AI_ACCESS=0 -- --yes) == *" components=$ALL skip= ai_access=0" ]]'

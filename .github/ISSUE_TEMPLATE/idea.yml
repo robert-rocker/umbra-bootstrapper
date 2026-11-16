@@ -1,0 +1,20 @@
+name: An idea or a request
+description: A new default, a new exit, another platform, or a change to how something behaves.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The situation, not the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help?
+  - type: textarea
+    id: exit
+    attributes:
+      label: If this adds a default, what is its exit?
+      description: A menu item, a variable, --skip, or ~/.zshrc.local. See docs/philosophy.md.

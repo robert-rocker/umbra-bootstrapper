@@ -5,6 +5,7 @@ One command sets up a themed developer environment: packages, zsh, Starship, Neo
 - [Getting started](#getting-started)
 - [Philosophy](docs/philosophy.md)
 - [Stack](docs/stack/README.md): [Omarchy](docs/stack/omarchy.md) · [Arch and Ubuntu](docs/stack/linux.md) · [WSL](docs/stack/wsl.md) · [Planned](docs/stack/planned.md)
+- [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Getting started
 
@@ -20,6 +21,16 @@ To read the script before you run it:
 curl -fsSL -o install.sh https://raw.githubusercontent.com/robert-rocker/umbra-bootstrapper/main/install.sh
 less install.sh && bash install.sh
 ```
+
+Supported systems:
+
+| System | Versions | What is tested |
+|---|---|---|
+| WSL | Ubuntu 26.04, Arch | a full install in containers, and on real disposable WSL distros |
+| Native Linux | Ubuntu 26.04, Arch | a full install in containers, twice, for both profiles |
+| Omarchy | 4.x (checked on 4.0.6) | the theme and the add-ons, on a simulated Omarchy; a real machine by hand |
+
+Fedora, macOS and native Windows are [planned](docs/stack/planned.md), not supported: the installer stops on them.
 
 What happens:
 
