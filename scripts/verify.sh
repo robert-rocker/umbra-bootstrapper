@@ -87,11 +87,20 @@ check_go() {
   unformatted="$(gofmt -l cmd internal 2>/dev/null)"
   [ -z "$unformatted" ] || { echo "gofmt: $unformatted"; return 1; }
   go vet ./... >&2 || { echo "go vet failed"; return 1; }
-  go test -count=1 ./... >&2 || { echo "go test failed (go test ./...)"; return 1; }
+  # The reason line names what failed: the caller shows only the last line of a failing stage.
+  local tests
+  tests="$(go test -count=1 ./... 2>&1)" || {
+    echo "go test failed: $(grep -E '^(--- FAIL|FAIL|panic)' <<<"$tests" | head -n 4 | tr '\n' ';')"
+    return 1
+  }
   go build -o build/umbra-setup ./cmd/umbra-setup || { echo "go build failed"; return 1; }
-  local last
-  last=$(python3 -I test/pty/test_setup.py 2>&1 | tail -n 1) || true
-  [[ $last == *", 0 failed" ]] || { echo "pty ended with: $last"; return 1; }
+  local pty last
+  pty="$(python3 -I test/pty/test_setup.py 2>&1)" || true
+  last="$(tail -n 1 <<<"$pty")"
+  [[ $last == *", 0 failed" ]] || {
+    echo "pty ended with: $last; $(grep -E '^  FAIL ' <<<"$pty" | head -n 3 | tr '\n' ';')"
+    return 1
+  }
 }
 
 # ps1: install.ps1 (ADR 0042) is ASCII (5.1 reads a BOM-less file as ANSI) and passes its Pester

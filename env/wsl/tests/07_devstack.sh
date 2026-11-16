@@ -35,12 +35,16 @@ fnm --version >/dev/null
 pnpm --version >/dev/null
 
 # fnm must have a default so new shells get node without 'fnm use'
-if ! fnm ls 2>/dev/null | grep -q default; then
+# Read the whole list first: under pipefail, `fnm ls | grep -q` fails at random when grep exits
+# on its first match and fnm is still writing (it dies on the closed pipe).
+fnm_versions="$(fnm ls 2>/dev/null || true)"
+if ! grep -q default <<<"$fnm_versions"; then
   echo "No default Node version set in fnm (run 'fnm default lts-latest')." >&2
   exit 1
 fi
 
-if ! gh extension list 2>/dev/null | grep -q gh-copilot; then
+gh_extensions="$(gh extension list 2>/dev/null || true)"
+if ! grep -q gh-copilot <<<"$gh_extensions"; then
   echo "[warn] gh-copilot extension not installed (requires 'gh auth login')." >&2
 fi
 
