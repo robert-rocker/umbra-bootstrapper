@@ -69,8 +69,10 @@ log_error "ñandú: UTF-8 survives"`
 		if err != nil {
 			t.Fatalf("line %q: %v", sc.Text(), err)
 		}
-		if time.Since(ev.At) > time.Minute || time.Since(ev.At) < 0 {
-			t.Errorf("timestamp %v is not now", ev.At)
+		// date(1) in the child and time.Now here read the clock by different paths, and on CI
+		// runners they disagree by a few milliseconds: a timestamp slightly ahead of now is fine.
+		if age := time.Since(ev.At); age > time.Minute || age < -5*time.Second {
+			t.Errorf("timestamp %v is not now (age %v)", ev.At, age)
 		}
 		got = append(got, strings.Join([]string{ev.Kind, ev.Phase, ev.State, ev.Message}, "|"))
 	}
