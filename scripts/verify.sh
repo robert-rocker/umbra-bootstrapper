@@ -98,6 +98,8 @@ check_go() {
   pty="$(python3 -I test/pty/test_setup.py 2>&1)" || true
   last="$(tail -n 1 <<<"$pty")"
   [[ $last == *", 0 failed" ]] || {
+    # The whole transcript, for whoever reads the failure: only the line below reaches the caller.
+    printf '%s\n' "$pty" >"${TMPDIR:-/tmp}/umbra-setup-pty.log"
     echo "pty ended with: $last; $(grep -E '^  FAIL ' <<<"$pty" | head -n 3 | tr '\n' ';')"
     return 1
   }
