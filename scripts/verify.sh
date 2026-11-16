@@ -90,7 +90,7 @@ check_go() {
   # The reason line names what failed: the caller shows only the last line of a failing stage.
   local tests
   tests="$(go test -count=1 ./... 2>&1)" || {
-    echo "go test failed: $(grep -E '^(--- FAIL|FAIL|panic)' <<<"$tests" | head -n 4 | tr '\n' ';')"
+    echo "go test failed: $(grep -E '^(--- FAIL|panic)|_test\.go:[0-9]+:' <<<"$tests" | head -n 8 | tr '\n\t' '; ')"
     return 1
   }
   go build -o build/umbra-setup ./cmd/umbra-setup || { echo "go build failed"; return 1; }
