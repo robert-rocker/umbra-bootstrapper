@@ -15,7 +15,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import driver  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BIN = os.path.join(ROOT, "build", "umbra-setup")
+# SETUP_PTY_BIN: another build to test, for comparing two builds with the same checks.
+BIN = os.environ.get("SETUP_PTY_BIN") or os.path.join(ROOT, "build", "umbra-setup")
 ENV_DIR = os.path.join(ROOT, "env", "wsl")
 FAKES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fakes")
 ENTER, DOWN, RIGHT, SPACE, CTRL_C = "\r", "\x1b[B", "\x1b[C", " ", "\x03"
@@ -369,6 +370,9 @@ if __name__ == "__main__":
     for f in (f1_defaults_dry_run, f2_work_untick_void, f3_cancel, f4_small, f5_no_tty, f6_no_color, f7_spanish, f8_ansi16,
               g1_run_with_sudo_and_doctor, g2_failed_phase, g3_stop_after_phase, g4_rerun_shows_installed,
               h1_install_opens_umbra_setup, h2_tampered_release_stops, h3_no_release_stops, h4_rerun_finds_the_checkout, h5_titles_drive_the_flow, r1_resume_shows_stage_two, m1_wordmark_sweeps, b1_light_background_preselects_lux, b2_sudo_cannot_eat_the_terminals_reply):
+        # Arguments pick checks by the start of their name: `test_setup.py b1 b2`.
+        if len(sys.argv) > 1 and not f.__name__.startswith(tuple(sys.argv[1:])):
+            continue
         f()
     shutil.rmtree(ISOLATED, ignore_errors=True)
     ok = sum(results)
