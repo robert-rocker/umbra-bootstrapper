@@ -297,9 +297,24 @@ def h5_titles_drive_the_flow():
 def b1_light_background_preselects_lux():
     t = "title:Umbra setup · "
     walk = [(t + "scan ready", ENTER), (t + "profile", ENTER), ("of 11 selected", ENTER), ("No shell setup", ENTER)]
-    code, text, raw = driver.run([BIN], walk + [(t + "theme lux", CTRL_C)], env(UM_THEME=None), timeout=30, bg="rgb:ffff/ffff/ffff")
-    check("B1 a light OSC 11 reply preselects lux and the theme screen says why (G-B4)",
-          b"\x1b]11;?" in raw and "light background, so lux is preselected" in text, text[-1500:])
+    # This check fails about one CI run in six (issue #31) and never locally, so the run records
+    # what Bubble Tea wrote and read (TEA_TRACE) and a failure prints the part about the query.
+    tmp = tempfile.mkdtemp(prefix="setup-pty-")
+    trace = os.path.join(tmp, "tea.trace")
+    code, text, raw = driver.run([BIN], walk + [(t + "theme lux", CTRL_C)], env(UM_THEME=None, TEA_TRACE=trace), timeout=30, bg="rgb:ffff/ffff/ffff")
+    asked, noted = raw.count(b"\x1b]11;?"), "light background, so lux is preselected" in text
+    detail = ""
+    if not (asked and noted):
+        try:
+            with open(trace, errors="replace") as f:
+                lines = [ln.rstrip("\n") for ln in f]
+        except OSError:
+            lines = ["(no trace file: TEA_TRACE was not honoured)"]
+        about = [ln[:170] for ln in lines if "]11;" in ln or "input" in ln.lower() or "ackground" in ln]
+        detail = (f"queries the terminal saw: {asked}; note on the theme screen: {noted}; exit {code}; "
+                  f"trace lines: {len(lines)}\n" + "\n".join(about[-7:]))
+    shutil.rmtree(tmp, ignore_errors=True)
+    check("B1 a light OSC 11 reply preselects lux and the theme screen says why (G-B4)", asked and noted, detail)
     code, text, _ = driver.run([BIN], walk + [(t + "theme umbra", CTRL_C)], env(UM_THEME=None), timeout=30, bg="rgb:1010/0c0c/1c1c")
     check("B1 a dark reply keeps umbra and says nothing", "lux is preselected" not in text, text[-1500:])
     code, text, raw = driver.run([BIN], walk + [(t + "theme void", CTRL_C)], env(UM_THEME="void"), timeout=30, bg="rgb:ffff/ffff/ffff")
