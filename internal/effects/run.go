@@ -58,6 +58,19 @@ func network() tea.Msg {
 	return msgs.ScanFact{Key: "scan.network", Value: time.Since(start).Round(time.Millisecond).String(), ValueKey: "scan.network.yes", State: msgs.FactOK}
 }
 
+// noTerminal makes cmd run in a session of its own, so it has no controlling terminal.
+// The scan runs while the terminal is still answering Bubble Tea's queries, and sudo takes over
+// the terminal it is started on (use_pty, the default since sudo 1.9.14: it changes the terminal's
+// mode and flushes its input when it is done). On a machine with passwordless sudo that lost the
+// reply to the background query, or a key typed early (PTY check B2). Without a terminal sudo can
+// still answer whether it needs a password, which is all the scan asks; a timestamp cached for
+// this terminal no longer counts as passwordless, so the run then validates sudo and keeps it
+// fresh instead of relying on a cache that can expire halfway.
+func noTerminal(cmd *exec.Cmd) *exec.Cmd {
+	cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
+	return cmd
+}
+
 func sudoCheck(e sys.Env) tea.Cmd {
 	return func() tea.Msg {
 		if e.Root {
@@ -68,7 +81,7 @@ func sudoCheck(e sys.Env) tea.Cmd {
 		}
 		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
-		if exec.CommandContext(ctx, "sudo", "-n", "true").Run() == nil {
+		if noTerminal(exec.CommandContext(ctx, "sudo", "-n", "true")).Run() == nil {
 			return msgs.Batch{msgs.ScanFact{Key: "scan.sudo", ValueKey: "scan.sudo.free", State: msgs.FactOK}, msgs.Sudo{Passwordless: true}}
 		}
 		return msgs.Batch{msgs.ScanFact{Key: "scan.sudo", ValueKey: "scan.sudo.asks", State: msgs.FactOK}, msgs.Sudo{}}
@@ -127,7 +140,9 @@ func SudoValidate() tea.Cmd {
 	})
 }
 
-// SudoRefresh keeps the timestamp fresh every 60 s while the run lasts.
+// SudoRefresh keeps the timestamp fresh every 60 s while the run lasts. It keeps the terminal
+// (no noTerminal): sudo's timestamp belongs to the terminal, and a refresh from another session
+// would not touch the one the install's own sudo calls use.
 func SudoRefresh() tea.Cmd {
 	return tea.Tick(60*time.Second, func(time.Time) tea.Msg {
 		_ = exec.Command("sudo", "-n", "-v").Run()

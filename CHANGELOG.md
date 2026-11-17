@@ -6,6 +6,7 @@ Notable changes to the Umbra bootstrapper. The format follows [Keep a Changelog]
 
 ### Fixed
 
+- On a machine with passwordless sudo, umbra-setup's scan could lose the terminal's answer about its background (so a light terminal did not always get lux preselected) or a key typed in the first second. The scan's `sudo -n true` now runs without a controlling terminal.
 - A machine installed with the work profile stays work when a later run names no profile. Before, `install.sh --yes` or `bootstrap.sh --yes` with no `--profile` installed the personal profile over it. Naming `--profile personal` on a work machine still switches, and now says what changes.
 - The doctor's dev-stack check (`env/wsl/tests/07_devstack.sh`) sometimes reported "No default Node version set in fnm" when one was set.
 
