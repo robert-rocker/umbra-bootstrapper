@@ -243,6 +243,46 @@ def h3_no_release_stops():
     shutil.rmtree(tmp, ignore_errors=True)
 
 
+def b2_sudo_cannot_eat_the_terminals_reply():
+    # The scan asks "sudo -n true" while the terminal is answering the background query. A sudo that
+    # takes over the terminal (use_pty, the default since sudo 1.9.14: it switches the tty's mode
+    # and flushes its input when it is done) must not be able to: the reply would be lost and lux
+    # never preselected. The fake holds the tty in line mode for 1.5 s, then restores it with a
+    # flush; the terminal answers after 0.5 s, inside that window. Issue #31.
+    tmp = tempfile.mkdtemp(prefix="setup-pty-")
+    fake = os.path.join(tmp, "sudo")
+    with open(fake, "w") as f:
+        f.write("""#!/usr/bin/env python3
+import os, sys, termios, time
+open(os.environ["FAKE_SUDO_SAW"], "a").write(" ".join(sys.argv[1:]) + "\\n")
+try:
+    fd = os.open("/dev/tty", os.O_RDWR)
+except OSError:
+    open(os.environ["FAKE_SUDO_SAW"], "a").write("no terminal\\n")
+    sys.exit(0)
+old = termios.tcgetattr(fd)
+new = termios.tcgetattr(fd)
+new[3] |= termios.ICANON
+termios.tcsetattr(fd, termios.TCSANOW, new)
+time.sleep(1.5)
+termios.tcsetattr(fd, termios.TCSAFLUSH, old)
+open(os.environ["FAKE_SUDO_SAW"], "a").write("took the terminal\\n")
+""")
+    os.chmod(fake, 0o755)
+    saw = os.path.join(tmp, "saw")
+    t = "title:Umbra setup · "
+    # The first step waits 2.5 s on the scan screen, so the fake is done before any key is typed.
+    walk = [(t + "scan ready", ""), ("enter continue", ENTER), (t + "profile", ENTER), ("of 11 selected", ENTER), ("No shell setup", ENTER)]
+    code, text, raw = driver.run([BIN], walk + [(t + "theme lux", CTRL_C)],
+                                 env(UM_THEME=None, PATH=tmp + ":" + os.environ["PATH"], FAKE_SUDO_SAW=saw),
+                                 timeout=30, settle=2.5, bg="rgb:ffff/ffff/ffff", bg_delay=0.5)
+    log = open(saw).read() if os.path.exists(saw) else "(the fake sudo never ran)"
+    check("B2 a sudo that takes over the terminal during the scan cannot eat the background reply (#31)",
+          "-n true" in log and "took the terminal" not in log and "light background, so lux is preselected" in text,
+          "fake sudo: " + log.replace("\n", "; ") + "\n" + text[-900:])
+    shutil.rmtree(tmp, ignore_errors=True)
+
+
 def r1_resume_shows_stage_two():
     tmp = tempfile.mkdtemp(prefix="setup-pty-")
     steps = [("Stage 2", ""), ("password for tester", "test-password\r"), ("title:Umbra setup · default", "\x1b"),
@@ -328,7 +368,7 @@ if __name__ == "__main__":
         sys.exit(f"build the binary first: go build -o build/umbra-setup ./cmd/umbra-setup ({BIN})")
     for f in (f1_defaults_dry_run, f2_work_untick_void, f3_cancel, f4_small, f5_no_tty, f6_no_color, f7_spanish, f8_ansi16,
               g1_run_with_sudo_and_doctor, g2_failed_phase, g3_stop_after_phase, g4_rerun_shows_installed,
-              h1_install_opens_umbra_setup, h2_tampered_release_stops, h3_no_release_stops, h4_rerun_finds_the_checkout, h5_titles_drive_the_flow, r1_resume_shows_stage_two, m1_wordmark_sweeps, b1_light_background_preselects_lux):
+              h1_install_opens_umbra_setup, h2_tampered_release_stops, h3_no_release_stops, h4_rerun_finds_the_checkout, h5_titles_drive_the_flow, r1_resume_shows_stage_two, m1_wordmark_sweeps, b1_light_background_preselects_lux, b2_sudo_cannot_eat_the_terminals_reply):
         f()
     shutil.rmtree(ISOLATED, ignore_errors=True)
     ok = sum(results)

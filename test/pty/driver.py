@@ -162,7 +162,7 @@ def clean(raw: bytes) -> str:
     return ANSI.sub(b"", raw).decode(errors="replace")
 
 
-def run(argv, steps, env, timeout=10, settle=0.15, cwd=None, tee=None, bg=None):
+def run(argv, steps, env, timeout=10, settle=0.15, cwd=None, tee=None, bg=None, bg_delay=0.0):
     """steps: list of (prompt_substring, keys). A prompt matches in the output since the last keys or
     on the current screen once new output has arrived. Returns (exit_code | None, text, raw_bytes);
     text is the ANSI-stripped stream plus the final screen. tee: a path that gets every byte as it
@@ -177,7 +177,7 @@ def run(argv, steps, env, timeout=10, settle=0.15, cwd=None, tee=None, bg=None):
             os.chdir(cwd)
         os.execvpe(argv[0], argv, env)
     raw, mark, i, end = b"", 0, 0, time.time() + timeout
-    bg_answered = 0
+    bg_answered, bg_due = 0, []  # queries answered or queued; when each queued answer is due
     sink = open(tee, "wb", buffering=0) if tee else None
     screen = Screen(int(env.get("COLUMNS", "80")), int(env.get("LINES", "30")))
     seen_at = None
@@ -208,10 +208,14 @@ def run(argv, steps, env, timeout=10, settle=0.15, cwd=None, tee=None, bg=None):
             # A background color query (OSC 11 with "?") gets the fake terminal's color (G-B4).
             # Counted over everything read so far: a query split across two reads was never
             # answered, and the test waiting for the lux preselection then timed out at random.
+            # bg_delay: the terminal takes that long to answer, as a slow or remote one does.
             if bg is not None:
                 while bg_answered < raw.count(b"\x1b]11;?"):
-                    os.write(fd, b"\x1b]11;" + bg.encode() + b"\x1b\\")
+                    bg_due.append(time.time() + bg_delay)
                     bg_answered += 1
+        while bg_due and bg_due[0] <= time.time():
+            bg_due.pop(0)
+            os.write(fd, b"\x1b]11;" + bg.encode() + b"\x1b\\")
         def matches(want):
             if want.startswith("title:"):  # an OSC 0/2 window title, written whole on each change
                 return bool(re.search(rb"\x1b\][02];" + re.escape(want[6:].encode()) + rb"(?:\x07|\x1b\\)", raw[mark:]))
