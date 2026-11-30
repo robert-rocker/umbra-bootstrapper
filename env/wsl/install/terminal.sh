@@ -151,9 +151,10 @@ wt_defaults() {
 defaults_hint() {
   local want="$1" font="$2" f block scheme face
   while IFS= read -r f; do
-    block="$(wt_defaults "$f")"
-    scheme="$(grep -o '"colorScheme"[[:space:]]*:[[:space:]]*"[^"]*"' <<<"$block" | head -n 1 | sed 's/.*"\([^"]*\)"$/\1/')"
-    face="$(grep -o '"face"[[:space:]]*:[[:space:]]*"[^"]*"\|"fontFace"[[:space:]]*:[[:space:]]*"[^"]*"' <<<"$block" | head -n 1 | sed 's/.*"\([^"]*\)"$/\1/')"
+    [ -r "$f" ] || continue
+    block="$(wt_defaults "$f" 2>/dev/null || true)"
+    scheme="$(grep -o '"colorScheme"[[:space:]]*:[[:space:]]*"[^"]*"' <<<"$block" | head -n 1 | sed 's/.*"\([^"]*\)"$/\1/' || true)"
+    face="$(grep -o '"face"[[:space:]]*:[[:space:]]*"[^"]*"\|"fontFace"[[:space:]]*:[[:space:]]*"[^"]*"' <<<"$block" | head -n 1 | sed 's/.*"\([^"]*\)"$/\1/' || true)"
     [ -n "$scheme$face" ] || continue
     log_warn "Your Windows Terminal profiles.defaults sets${scheme:+ colorScheme \"$scheme\"}${scheme:+${face:+ and}}${face:+ font \"$face\"}, which outranks the Umbra profile."
     log_warn "To use Umbra there: Settings > Umbra · ${WSL_DISTRO_NAME:-} > Appearance > Color scheme: $want${face:+, Font face: $font}. Umbra does not edit settings.json."

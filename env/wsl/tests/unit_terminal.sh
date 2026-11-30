@@ -82,8 +82,17 @@ out="$(terminal_install 2>&1)"
 expect "defaults with a scheme and a font: both are named, with where to change the Umbra profile" '[[ $out == *"profiles.defaults"* && $out == *"tokyonight"* && $out == *"FiraCode Nerd Font"* && $out == *"Umbra Void"* && $out == *"Umbra · archlinux"* ]]'
 expect "settings.json is not changed" 'cmp -s "$wtset" "$t/wtset.before"'
 sed -i '/"colorScheme": "tokyonight",/d; s/"font": { "face": "FiraCode Nerd Font", "size": 11 }/"opacity": 90/' "$wtset"
-out="$(terminal_install 2>&1)"
-expect "defaults without scheme or font (a profile's own scheme does not count): no hint" '[[ $out != *"profiles.defaults"* ]]'
+rc=0
+out="$(bash "$ENV_DIR/install/terminal.sh" --run 2>&1)" || rc=$?
+expect "defaults without scheme or font (a profile's own scheme does not count): exit 0, no hint" '[ $rc = 0 ] && [[ $out != *"profiles.defaults"* ]]'
+printf '{"profiles":{"defaults":{"colorScheme":"tokyonight"}}}\n' >"$wtset"
+rc=0
+out="$(bash "$ENV_DIR/install/terminal.sh" --run 2>&1)" || rc=$?
+expect "defaults with only a scheme: exit 0 under set -euo pipefail and names the scheme" '[ $rc = 0 ] && [[ $out == *"colorScheme \"tokyonight\""* && $out != *"font \""* ]]'
+printf '{"profiles":{"defaults":{"font":{"face":"FiraCode Nerd Font"}}}}\n' >"$wtset"
+rc=0
+out="$(bash "$ENV_DIR/install/terminal.sh" --run 2>&1)" || rc=$?
+expect "defaults with only a font: exit 0 under set -euo pipefail and names the font" '[ $rc = 0 ] && [[ $out == *"font \"FiraCode Nerd Font\""* && $out != *"colorScheme \""* ]]'
 rm -rf "$t/la/Packages"
 
 echo "# terminal: the font fails"
