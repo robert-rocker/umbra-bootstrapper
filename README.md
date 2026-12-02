@@ -9,7 +9,27 @@ One command sets up a themed developer environment: packages, zsh, Starship, Neo
 
 ## Getting started
 
-Every platform uses the same command. It follows the `main` branch.
+There is one command for Windows and one for Linux. Both follow the `main` branch.
+
+### Windows (WSL)
+
+In PowerShell, as your normal user (no admin):
+
+```powershell
+irm https://raw.githubusercontent.com/robert-rocker/umbra-bootstrapper/main/install.ps1 | iex
+```
+
+It checks that WSL is installed. If it isn't, it prints the admin command that installs it (`wsl --install --no-distribution`) and stops: restart Windows, then run it again. Next it lets you pick an existing distro, or creates a new Arch or Ubuntu 24.04 one. It runs both install stages and restarts the distro between them, so you only answer umbra-setup's screens. If you leave the restart for later, it prints the commands that finish the install. It never changes the execution policy, and it leaves its result in `$LASTEXITCODE`.
+
+To read the script before you run it:
+
+```powershell
+irm https://raw.githubusercontent.com/robert-rocker/umbra-bootstrapper/main/install.ps1 -OutFile install.ps1
+notepad install.ps1
+Get-Content -Raw install.ps1 | iex
+```
+
+### Linux, Omarchy, or inside a WSL distro
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/robert-rocker/umbra-bootstrapper/main/install.sh | bash
@@ -26,7 +46,7 @@ Supported systems:
 
 | System | Versions | What is tested |
 |---|---|---|
-| WSL | Ubuntu 26.04, Arch | a full install in containers, and on real disposable WSL distros |
+| WSL | Ubuntu 24.04 and Arch (what the Windows command creates); Ubuntu 26.04 | the Windows command on real fresh distros (Ubuntu 24.04, Arch); a full install in containers (Ubuntu 26.04, Arch) |
 | Native Linux | Ubuntu 26.04, Arch | a full install in containers, twice, for both profiles |
 | Omarchy | 4.x (checked on 4.0.6) | the theme and the add-ons, on a simulated Omarchy; a real machine by hand |
 
@@ -51,6 +71,8 @@ Run `umbra-setup` again at any time to add components or change the variant or t
 To skip the menu, pass `--yes`, and optionally `--profile personal|work`, `--components a,b` or `--skip c`. `--dry-run` prints the plan without running it.
 
 ### Fresh WSL: the restart point
+
+The Windows command does all of this for you. This section is for the Linux command run inside a WSL distro.
 
 A distro with no regular user starts as `root`. That is always the case for Arch, and for Ubuntu when its first launch was skipped or it was imported. Run the same command as `root`. Add `--user <name>` if there is no terminal to ask on.
 
