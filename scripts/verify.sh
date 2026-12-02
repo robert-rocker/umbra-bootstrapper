@@ -43,22 +43,15 @@ check_layout() {
   done < <(grep -ro 'include "\.\./themes/[^"]*"' env)
 }
 
-# new-code: scripts added by the bootstrap fix pass shellcheck; migrated ones stay out of it
+# new-code: the scripts in scripts/shellcheck-files.txt (added by the bootstrap fix) pass shellcheck;
+# migrated ones stay out of it
 # (ADR 0023, 0009). guards: the rules of ADR 0021 and 0022 hold in the code.
 check_new_code() {
   local f sc
-  for f in env/wsl/install/stage1.sh env/wsl/install/stage1_pacman.sh env/wsl/install/stage1_apt.sh \
-    env/wsl/install/finish.sh env/wsl/install/wsl_detect.sh \
-    env/wsl/bin/umbra env/wsl/tests/unit_guards.sh env/wsl/tests/unit_phase.sh \
-    env/wsl/tests/unit_wsl_detect.sh env/wsl/tests/unit_catalog.sh env/wsl/tests/unit_events.sh \
-    env/wsl/tests/selector_dump.sh env/wsl/tests/unit_setup_fetch.sh env/wsl/tests/unit_resume.sh \
-    env/wsl/install/terminal.sh env/wsl/tests/unit_terminal.sh env/wsl/tests/13_terminal.sh env/wsl/tests/14_pwsh.sh \
-    env/wsl/tests/unit_packages.sh env/wsl/tests/01_packages.sh env/wsl/tests/15_pwsh7.sh \
-    env/wsl/install/shell/default.sh env/wsl/tests/unit_default_shell.sh env/wsl/install/nvim.sh env/wsl/tests/unit_nvim.sh env/wsl/tests/05_nvim.sh env/wsl/tests/unit_wsl_conf.sh test/pty/fakes/default.sh \
-    test/pty/fakes/install.sh test/pty/fakes/doctor.sh test/pty/fakes/bin/sudo test/ps1/run.sh; do
+  while IFS= read -r f; do
     bash -n "$f" || { echo "bash -n $f"; return 1; }
     sc="$(shellcheck -f gcc "$f" 2>&1)" || { echo "$sc" >&2; echo "shellcheck: $(head -n 1 <<<"$sc")"; return 1; }
-  done
+  done < <(grep -v -e '^#' -e '^$' scripts/shellcheck-files.txt)
 }
 
 check_guards() {

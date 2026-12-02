@@ -1,0 +1,35 @@
+# Scripts that must pass bash -n and shellcheck: the ones added by the bootstrap fix pass. Migrated
+# scripts stay out until they are cleaned (ADR 0023, 0009). One path per line, relative to the
+# bootstrapper. Read by scripts/verify.sh and by the Umbra repo's pre-commit hook.
+env/wsl/install/stage1.sh
+env/wsl/install/stage1_pacman.sh
+env/wsl/install/stage1_apt.sh
+env/wsl/install/finish.sh
+env/wsl/install/wsl_detect.sh
+env/wsl/bin/umbra
+env/wsl/tests/unit_guards.sh
+env/wsl/tests/unit_phase.sh
+env/wsl/tests/unit_wsl_detect.sh
+env/wsl/tests/unit_catalog.sh
+env/wsl/tests/unit_events.sh
+env/wsl/tests/selector_dump.sh
+env/wsl/tests/unit_setup_fetch.sh
+env/wsl/tests/unit_resume.sh
+env/wsl/install/terminal.sh
+env/wsl/tests/unit_terminal.sh
+env/wsl/tests/13_terminal.sh
+env/wsl/tests/14_pwsh.sh
+env/wsl/tests/unit_packages.sh
+env/wsl/tests/01_packages.sh
+env/wsl/tests/15_pwsh7.sh
+env/wsl/install/shell/default.sh
+env/wsl/tests/unit_default_shell.sh
+env/wsl/install/nvim.sh
+env/wsl/tests/unit_nvim.sh
+env/wsl/tests/05_nvim.sh
+env/wsl/tests/unit_wsl_conf.sh
+test/pty/fakes/default.sh
+test/pty/fakes/install.sh
+test/pty/fakes/doctor.sh
+test/pty/fakes/bin/sudo
+test/ps1/run.sh
