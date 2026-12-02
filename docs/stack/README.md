@@ -18,7 +18,7 @@ Each component is a phase. chezmoi runs them as scripts from [`env/.chezmoiscrip
 | `packages` | every row of [`install/packages.tsv`](../../env/wsl/install/packages.tsv) for your OS (umbra-setup lists them with a description; `--skip-packages a,b` leaves out the optional ones); fish only when chosen | `01_packages.sh` |
 | `shell` | zsh with zsh-vi-mode, zsh-autosuggestions, fast-syntax-highlighting and zsh-history-substring-search pre-cloned to `~/.local/share/zsh/plugins` (`UM_SHELL=fish`: also fish, fisher, fzf.fish). umbra-setup asks on Make default before it changes the login shell; `bootstrap.sh --yes` alone sets zsh | `03_shell.sh` |
 | `prompt` | [Starship](https://starship.rs); `~/.config/starship.toml` in the chosen variant | `04_prompt.sh` |
-| `nvim` | Neovim with lazy.nvim and the Umbra colorscheme | `05_nvim.sh` |
+| `nvim` | Neovim 0.11 or newer with lazy.nvim and the Umbra colorscheme. On Ubuntu, when the system's Neovim is missing or older (24.04 has 0.9.5), the pinned upstream release goes to `~/.local/opt` | `05_nvim.sh` |
 | `k8s` | `kubectl`, `helm`, `k3d` (`UM_ENABLE_K8S=0` skips it) | `06_dev.sh` |
 | `zellij` | zellij with the Umbra theme | covered by the chezmoi checks |
 | `lang` | rustup, fnm (Node LTS), uv, pnpm | `07_devstack.sh` |

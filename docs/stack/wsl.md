@@ -1,6 +1,11 @@
 # WSL (Arch and Ubuntu)
 
-WSL Arch and WSL Ubuntu 26.04. You get every component from the [stack overview](README.md), plus WSL tuning. The desktop component is not offered: GUI apps run on the Windows side.
+WSL Arch, WSL Ubuntu 24.04 and WSL Ubuntu 26.04. You get every component from the [stack overview](README.md), plus WSL tuning. The desktop component is not offered: GUI apps run on the Windows side.
+
+There are two ways in (see [Getting started](../../README.md#getting-started)):
+
+- **The Windows command** (`install.ps1`, from PowerShell): it picks an existing distro or creates a new Arch or Ubuntu 24.04 one, runs both stages and restarts the distro between them.
+- **The Linux command** (`install.sh`), run inside a distro you already have. On a fresh distro you do the restart yourself.
 
 ## What Umbra installs
 
@@ -10,12 +15,12 @@ The same phases as native Linux (see [linux.md](linux.md) for package sources), 
   - moves off `/mnt/*`;
   - sets up the pacman keyring if needed, then updates the system and installs `base-devel`, `git` and `sudo` (Arch; Ubuntu upgrades nothing);
   - creates your user in `wheel` or `sudo`, with a temporary passwordless sudo rule (checked with `visudo`);
-  - merges `[boot] systemd=true` and `[user] default=<name>` into `/etc/wsl.conf`;
+  - merges all of Umbra's `/etc/wsl.conf` into it: `[user] default=<name>` and everything the `wsl` phase sets (systemd, interop, network, automount), so the one restart applies all of it;
   - stages the repo at `~/dev/umbra-bootstrapper` and installs a temporary `umbra` command.
 
-  It then stops for the restart: see [Getting started](../../README.md#fresh-wsl-the-restart-point). When stage 2 succeeds, the marker, the `umbra` command and the sudo rule are removed.
+  It then stops for the restart. The Windows command does that restart and runs stage 2 for you; with the Linux command, see [the restart point](../../README.md#fresh-wsl-the-restart-point). When stage 2 succeeds, the marker, the `umbra` command and the sudo rule are removed.
 - **`wsl` phase:**
-  - merges systemd, interop and automount `metadata` into `/etc/wsl.conf`, with a backup only when it changes;
+  - merges systemd, interop and automount `metadata` into `/etc/wsl.conf`, with a backup only when it changes (after a fresh-distro stage 1 there is nothing left to change);
   - warns when the checkout or the shell is under `/mnt/*` and moves the shell home (`UM_NO_AUTOCD=1` keeps it there);
   - adds `explorer` and `winhome` aliases.
 - **Detection:** WSL version, kernel, interop, systemd, networking mode, `wslc`, the filesystem of Windows drives, and whether `/etc/wsl.conf` keys are active. Logged at start and reported by the doctor. The code reads capabilities and never branches on the version number.
@@ -48,16 +53,17 @@ Still `verify`:
 
 ## How themes apply
 
-As in the [overview](README.md#themes). In Windows Terminal, add the scheme `themes/terminals/windows-terminal/umbra.json` (or `-void`, `-lux`) from this repo to `schemes` in `settings.json`, then pick it for the WSL profile. Choose a Nerd Font there too.
+As in the [overview](README.md#themes). In Windows Terminal, the `terminal` component adds a fragment with the Umbra schemes and an "Umbra · <distro>" profile, plus JetBrainsMono Nerd Font for your Windows user; your own profiles and `settings.json` stay as they are. If your `profiles.defaults` sets a color scheme or a font, it outranks the Umbra profile, and the installer says what to change. To theme another profile by hand, add `themes/terminals/windows-terminal/umbra.json` (or `-void`, `-lux`) to `schemes` in `settings.json`.
 
 ## Known limits
 
 - Keep projects under `~/`: cross-OS I/O under `/mnt/c` is 10–20× slower.
-- After a full Arch bootstrap, `metadata` on `/mnt/*` needs one more restart.
-- A real terminal is still a manual check: typed passwords, the umbra-setup screens, and the restart by hand.
+- A real terminal is still a manual check: typed passwords and the umbra-setup screens.
+- umbra-setup uses the Umbra colors when the terminal says it supports truecolor (`COLORTERM`, or Windows Terminal's `WT_SESSION`, which reaches WSL through `WSLENV`). If you set `WSLENV` yourself, keep Windows Terminal's entries in it, or umbra-setup falls back to 16 colors.
 
 ## Tests
 
+- The Windows command on real fresh distros, through stage 2 and the doctor: Ubuntu 24.04 and Arch (WSL 3.0.5.0, 2026-12-01).
 - Gates on real, disposable WSL distros (`umbra-test-*`, created and removed by the umbrella's test scripts): fresh Arch and Ubuntu 26.04 as root, the piped command, the restart, stage 2. They never touch the session's own distro and never shut WSL down.
 - Container runs with `UM_IS_WSL=1` for the `wsl` phase.
 - Checkpoint `08_wsl.sh` and the doctor report.
