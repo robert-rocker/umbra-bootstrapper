@@ -4,7 +4,7 @@
 # release checksums file. The nerd font and Ollama added 2026-10-29 (platform Stage 3) from their
 # GitHub asset digests. umbra-setup from its cosign-verified checksums.txt (ADR 0038): 0.3.0 on
 # 2026-11-05 (gum removed the same day), replaced by 0.3.1 on 2026-11-05, by 0.3.2 the same day, by 0.4.0 on 2026-11-06, by 0.5.0 the same day, by 0.6.0 on 2026-11-08 (the first signed
-# under robert-rocker). Neovim 0.12.6 added 2026-12-01 (Ubuntu 24.04 has 0.9.5) from its GitHub asset
+# under robert-rocker), by 1.0.0 on 2026-12-01 (signature, sha256 and provenance checked by hand). Neovim 0.12.6 added 2026-12-01 (Ubuntu 24.04 has 0.9.5) from its GitHub asset
 # digests; the x86_64 one also checked by download.
 18d051581bfa1a9a9004657d9e67f259f63d7021dd549e9e7c7afd556dd27a87  https://github.com/charmbracelet/glow/releases/download/v2.1.0/glow_2.1.0_Linux_arm64.tar.gz
 8f4e9a1c7ed8f8a0f44128d27faae90ab484be7ff109251422c3ba7f9d764a56  https://github.com/charmbracelet/glow/releases/download/v2.1.0/glow_2.1.0_Linux_x86_64.tar.gz
@@ -29,5 +29,5 @@ a74819082655863371e6560d0d4bec969841002ccd4f6072c650b3b5fff8c260  https://github
 474430d53e6264f6d6dd18db42d6dc9df3a1b56ca9e88a325bbf860e1a811d87  https://github.com/neovim/neovim/releases/download/v0.12.6/nvim-linux-x86_64.tar.gz
 c9490e0f520be21271d969e6703f012268b1d39f8b70dd58854e5bfef7a75bb6  https://github.com/ollama/ollama/releases/download/v0.40.13/ollama-linux-amd64.tar.zst
 913d9a28da6da86d551ce4ca531457767bb14d511cbc1d5ca93e9b3b8b9a8666  https://github.com/ollama/ollama/releases/download/v0.40.13/ollama-linux-arm64.tar.zst
-6ba66a65bfbb6336390efebeb0e99e12c3404023a384554e2b33638099ddf40f  https://github.com/robert-rocker/umbra-bootstrapper/releases/download/v0.6.0/umbra-setup_0.6.0_linux_amd64.tar.gz
-1fcfbfa63d319bb1b1d80b3a37292b1965c8e36130274732aa6671b613a18124  https://github.com/robert-rocker/umbra-bootstrapper/releases/download/v0.6.0/umbra-setup_0.6.0_linux_arm64.tar.gz
+7f25c8eef01eb6fa479da324b08be5cc220cfd19c4749594e67d5d0c7995cfeb  https://github.com/robert-rocker/umbra-bootstrapper/releases/download/v1.0.0/umbra-setup_1.0.0_linux_amd64.tar.gz
+fd7831fa6b897dcbc2bdab1f2f3da578274c886b3a0373b55be880be3a6a0aa7  https://github.com/robert-rocker/umbra-bootstrapper/releases/download/v1.0.0/umbra-setup_1.0.0_linux_arm64.tar.gz

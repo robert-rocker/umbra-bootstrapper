@@ -54,11 +54,11 @@ fetch() {
 
 echo "# pinning"
 out="$(env -i PATH="$TOOLS" HOME="$t/home" bash -c 'source "'"$ENV_DIR"'/install/common.sh"; source "'"$ENV_DIR"'/install/selector.sh"; echo "$UM_SETUP_VERSION"')"
-expect "the default pin is 0.6.0" '[ "$out" = 0.6.0 ]'
-expect "both 0.6.0 archives have a sha256 line" '(for a in amd64 arm64; do grep -Eq "^[0-9a-f]{64}  https://github.com/robert-rocker/umbra-bootstrapper/releases/download/v0.6.0/umbra-setup_0.6.0_linux_$a.tar.gz\$" "$ENV_DIR/install/checksums.sha256" || exit 1; done)'
+expect "the default pin is 1.0.0" '[ "$out" = 1.0.0 ]'
+expect "both 1.0.0 archives have a sha256 line" '(for a in amd64 arm64; do grep -Eq "^[0-9a-f]{64}  https://github.com/robert-rocker/umbra-bootstrapper/releases/download/v1.0.0/umbra-setup_1.0.0_linux_$a.tar.gz\$" "$ENV_DIR/install/checksums.sha256" || exit 1; done)'
 out="$(fetch UM_SETUP_VERSION=)"
 expect "no pinned version: not available (1), said once" '[[ $out == *"no pinned release"* && $out == *rc=1* && $out != *gum* ]]'
-out="$(fetch UM_SETUP_VERSION=1.0.0)"
+out="$(fetch UM_SETUP_VERSION=9.9.9)"
 expect "a version with no sha256 line: not available (1)" '[[ $out == *"No pinned sha256"* && $out == *rc=1* ]]'
 out="$(fetch UM_SETUP_VERSION=$ver)"
 expect "pinned and matching: the binary path" '[[ $out == *"path=$t/dl/setup/umbra-setup"* ]]'
