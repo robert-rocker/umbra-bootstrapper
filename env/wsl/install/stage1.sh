@@ -179,11 +179,13 @@ p3_pre() {
 }
 
 p3_post() {
-  grep -qx 'systemd=true' /etc/wsl.conf 2>/dev/null && grep -qx "default=$UM_USER" /etc/wsl.conf
+  grep -qx 'systemd=true' "$UM_WSL_CONF" 2>/dev/null && grep -qx "default=$UM_USER" "$UM_WSL_CONF"
 }
 
+# All of Umbra's wsl.conf, not only systemd and the user: the restart after stage 1 is the only one,
+# so what stage 2's wsl.sh would add (interop, network, automount) has to be here already.
 p3_apply() {
-  wsl_conf_merge boot systemd true user default "$UM_USER"
+  wsl_conf_merge_umbra user default "$UM_USER"
 }
 
 # --- P3r stage point -------------------------------------------------------------------------

@@ -43,25 +43,14 @@ configure_wsl_conf() {
   # Keep the default user set at first boot, or use the invoking user, so a restart never
   # drops back to root. Other sections and keys stay as they are (ADR 0024).
   local default_user=()
-  if ! grep -qi '^default[[:space:]]*=' /etc/wsl.conf 2>/dev/null && [ "$(id -u)" -ne 0 ]; then
+  if ! grep -qi '^default[[:space:]]*=' "$UM_WSL_CONF" 2>/dev/null && [ "$(id -u)" -ne 0 ]; then
     default_user=(user default "$(id -un)")
   fi
-  # The documented options are drvfs options; whether virtiofs takes them is not documented.
-  local automount_options=(automount options '"metadata,umask=22,fmask=11"')
   if [ "${UM_DET_WINDOWS_FS:-}" = virtiofs ]; then
     log_info "Windows drives are on virtiofs: leaving the automount options as they are."
-    automount_options=()
   fi
-  wsl_conf_merge \
-    boot systemd true \
-    network generateHosts true \
-    network generateResolvConf true \
-    interop enabled true \
-    interop appendWindowsPath true \
-    automount enabled true \
-    automount root /mnt/ \
-    "${automount_options[@]}" \
-    "${default_user[@]}"
+  # The same keys stage 1 wrote before its restart (P3): after the one-liner this changes nothing.
+  wsl_conf_merge_umbra "${default_user[@]}"
 }
 
 configure_wslconfig() {

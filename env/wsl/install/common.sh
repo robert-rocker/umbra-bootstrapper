@@ -160,27 +160,47 @@ set_ini_key() {
 
 # wsl_conf_merge <section> <key> <value> ...: sets keys in /etc/wsl.conf and keeps everything else
 # (ADR 0024). Writes, with one backup, only when something changes; UM_WSL_CONF_CHANGED is 1 after
-# a write and 0 otherwise.
+# a write and 0 otherwise. UM_WSL_CONF is the file (tests point it at a temp dir).
+UM_WSL_CONF="${UM_WSL_CONF:-/etc/wsl.conf}"
 UM_WSL_CONF_CHANGED=0
 wsl_conf_merge() {
   local tmp
   tmp="$(mktemp)"
-  if [ -f /etc/wsl.conf ]; then
-    cp /etc/wsl.conf "$tmp"
+  if [ -f "$UM_WSL_CONF" ]; then
+    cp "$UM_WSL_CONF" "$tmp"
   fi
   while [ $# -ge 3 ]; do
     set_ini_key "$tmp" "$1" "$2" "$3"
     shift 3
   done
   UM_WSL_CONF_CHANGED=0
-  if ! cmp -s "$tmp" /etc/wsl.conf; then
-    if [ -f /etc/wsl.conf ]; then
-      run_priv cp /etc/wsl.conf "/etc/wsl.conf.backup.$(date +%Y%m%d_%H%M%S)" || { rm -f "$tmp"; return 1; }
+  if ! cmp -s "$tmp" "$UM_WSL_CONF"; then
+    if [ -f "$UM_WSL_CONF" ]; then
+      run_priv cp "$UM_WSL_CONF" "$UM_WSL_CONF.backup.$(date +%Y%m%d_%H%M%S)" || { rm -f "$tmp"; return 1; }
     fi
-    run_priv install -m 0644 -o root -g root "$tmp" /etc/wsl.conf || { rm -f "$tmp"; return 1; }
+    run_priv install -m 0644 -o root -g root "$tmp" "$UM_WSL_CONF" || { rm -f "$tmp"; return 1; }
     UM_WSL_CONF_CHANGED=1
   fi
   rm -f "$tmp"
+}
+
+# wsl_conf_merge_umbra [<section> <key> <value> ...]: all of Umbra's wsl.conf, plus the given keys.
+# Stage 1 writes it before its restart, so stage 2's wsl.sh finds nothing to change and no second
+# restart is needed. The documented automount options are drvfs options; whether virtiofs takes
+# them is not documented, so they stay out there (UM_DET_WINDOWS_FS, from wsl_detect).
+wsl_conf_merge_umbra() {
+  local automount_options=(automount options '"metadata,umask=22,fmask=11"')
+  [ "${UM_DET_WINDOWS_FS:-}" != virtiofs ] || automount_options=()
+  wsl_conf_merge \
+    boot systemd true \
+    network generateHosts true \
+    network generateResolvConf true \
+    interop enabled true \
+    interop appendWindowsPath true \
+    automount enabled true \
+    automount root /mnt/ \
+    "${automount_options[@]}" \
+    "$@"
 }
 
 is_tty() { [ -t 0 ] && [ -t 1 ]; }
