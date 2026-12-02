@@ -6,6 +6,7 @@ if [ -z "$SOURCE_PATH" ]; then
   SOURCE_PATH="$PWD"
 fi
 SCRIPT_DIR="$(cd -- "$(dirname "$SOURCE_PATH")" && pwd)"
+# shellcheck disable=SC1091
 source "$SCRIPT_DIR/common.sh"
 
 # The Umbra config's plugins need Neovim 0.11 (telescope.nvim refuses older at startup), and

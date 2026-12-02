@@ -45,7 +45,7 @@ fake_nvim() {
 # run_install <os> <checksums>: install_nvim with the fakes; calls go to $log, output to $t/out.
 run_install() {
   : >"$log"
-  rm -rf "$t/home"
+  rm -rf "${t:?}/home"
   mkdir -p "$t/home"
   (
     export UM_OS="$1" UM_ENV_DIR="$ENV_DIR" UM_CHECKSUMS="$t/checksums.$2" HOME="$t/home"

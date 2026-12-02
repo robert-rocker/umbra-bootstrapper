@@ -3,7 +3,7 @@
 # before its restart, so stage 2's wsl.sh finds nothing to change and asks for no second restart.
 # Before, stage 1 wrote only systemd and the default user, and the automount options waited for a
 # restart nobody asked for. The file is UM_WSL_CONF in a temp dir; any write elsewhere is refused.
-# shellcheck disable=SC1090,SC1091,SC2016,SC2034,SC2317,SC2329 # the fakes are called by the sourced scripts
+# shellcheck disable=SC1090,SC1091,SC2016,SC2030,SC2031,SC2034,SC2317,SC2329 # the fakes are called by the sourced scripts
 set -uo pipefail
 
 TESTS="$(cd -- "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -45,7 +45,7 @@ stage2() (
   configure_wsl_conf >/dev/null 2>&1
   echo "$UM_WSL_CONF_CHANGED"
 )
-fresh() { rm -rf "$t/etc" "$t/refused"; mkdir -p "$t/etc"; [ "$1" = none ] || printf '%s\n' "$1" >"$conf"; }
+fresh() { rm -rf "${t:?}/etc" "${t:?}/refused"; mkdir -p "$t/etc"; [ "$1" = none ] || printf '%s\n' "$1" >"$conf"; }
 
 for start in none "[boot]
 systemd=true"; do
