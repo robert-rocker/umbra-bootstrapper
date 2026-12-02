@@ -99,5 +99,30 @@ expect "no stop file: the phase runs" '[ "$rc" -eq 0 ] && [ "$(states)" = start,
 out="$(UM_STOP="$stop" run "$ev" "phase_start $P; echo not-reached")"; rc=$?
 expect "stop file: exit 130 before the phase starts, said once" '[ "$rc" -eq 130 ] && [[ $out != *not-reached* ]] && [[ $out == *"Stopped before $P"* ]] && ! grep -q start "$ev"'
 
+echo "# timestamps do not depend on date(1)"
+# uutils coreutils 0.8 (Ubuntu 26.04's date) ignores the width in %3N and drops leading zeros: it
+# printed 36.75828086Z for 36.075828086, which also sorted before 36.188884375Z. The fake answers
+# like that, so the check holds on every host, GNU date or not.
+mkdir -p "$t/uu"
+printf '#!/bin/sh\necho "2026-12-02T01:39:45.75828086Z"\n' >"$t/uu/date"
+chmod +x "$t/uu/date"
+: >"$ev"
+PATH="$t/uu:$PATH" run "$ev" 'log_info one; log_info two; log_info three' >/dev/null
+mapfile -t lines <"$ev"
+ok=1
+for l in "${lines[@]}"; do
+  IFS="$TAB" read -r v ts _ <<<"$l"
+  [[ $ts =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z$ ]] || ok=0
+done
+expect "a uutils-like date: still RFC 3339 with milliseconds" '[ "${#lines[@]}" -eq 3 ] && [ "$ok" = 1 ]'
+sorted="$(cut -f2 "$ev" | LC_ALL=C sort)"
+expect "events in order sort in order" '[ "$sorted" = "$(cut -f2 "$ev")" ]'
+: >"$ev"
+before="$(date -u +%Y-%m-%dT%H)"
+TZ=Asia/Tokyo run "$ev" 'log_info tz' >/dev/null
+after="$(date -u +%Y-%m-%dT%H)"
+ts="$(cut -f2 "$ev")"
+expect "UTC whatever TZ says" '[[ $ts == "$before"* || $ts == "$after"* ]]'
+
 echo "unit_events: $pass ok, $fails failed"
 [ "$fails" -eq 0 ]

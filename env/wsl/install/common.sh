@@ -33,7 +33,13 @@ um_event() {
   msg="${msg//$'\n'/ }"
   msg="${msg//$'\r'/ }"
   msg="${msg:0:512}"
-  ts="$(date -u +%Y-%m-%dT%H:%M:%S.%3NZ)"
+  # Bash's own clock (5.0+), not date(1): uutils' date (Ubuntu 26.04) ignores the width in %3N and
+  # drops leading zeros, so 36.075 came out as 36.75828086 and sorted after 36.188.
+  if [[ ${EPOCHREALTIME:-} =~ ^([0-9]+)[.,]([0-9]{3}) ]]; then
+    ts="$(export TZ=UTC0; printf '%(%Y-%m-%dT%H:%M:%S)T' "${BASH_REMATCH[1]}").${BASH_REMATCH[2]}Z"
+  else
+    ts="$(date -u +%Y-%m-%dT%H:%M:%S.%3NZ)"
+  fi
   { printf 'v1\t%s\t%s\t%s\t%s\t%s\n' "$ts" "$1" "$2" "$3" "$msg" >>"$UM_EVENTS"; } 2>/dev/null || true
 }
 
