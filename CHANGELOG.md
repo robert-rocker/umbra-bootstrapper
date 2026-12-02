@@ -6,6 +6,7 @@ Notable changes to the Umbra bootstrapper. The format follows [Keep a Changelog]
 
 ### Changed
 
+- SECURITY.md says that the `v1.0.0` tags are unsigned: the cosign signature on the release assets is the signature for 1.0.0, and tags are signed from 1.0.1 on.
 - The installer runs umbra-setup 1.0.0 (was 0.6.0), so the scan fix listed under 1.0.0 (the `sudo -n true` without a controlling terminal) now reaches you.
 
 ### Fixed

@@ -28,3 +28,4 @@ The latest release, and `main`.
 
 - The quick command follows the `main` branch. Use `UM_BRANCH=<tag>` for a fixed version.
 - Some vendor installers (rustup, uv, fnm and a few others) are fetched from the vendor's own script and are not pinned yet.
+- The `v1.0.0` git tags are not signed. For 1.0.0, the signature is the cosign signature on the release assets (see [verify one](README.md#verify-umbra-setup)). Tags are signed from 1.0.1 on.
