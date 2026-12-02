@@ -4,6 +4,10 @@ Notable changes to the Umbra bootstrapper. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+### Fixed
+
+- On Ubuntu 26.04, whose `date` is uutils coreutils, every event in `~/.local/state/um/setup-*.events` had a malformed timestamp, and some were out of order. Timestamps now come from bash's own clock.
+
 ## [1.0.0] - 2026-12-01
 
 The first public release: the Windows command (`install.ps1`) and the Linux command (`install.sh`), both in the README.
