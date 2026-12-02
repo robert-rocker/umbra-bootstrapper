@@ -4,8 +4,15 @@ Notable changes to the Umbra bootstrapper. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-01
+
+The first public release: the Windows command (`install.ps1`) and the Linux command (`install.sh`), both in the README.
+
 ### Fixed
 
+- A fresh WSL install from the Windows command now finishes. On a Windows Terminal whose `profiles.defaults` set no color scheme or font, the Windows Terminal step stopped the install with no message.
+- On Ubuntu 24.04, Neovim showed an error on every start (apt's 0.9.5 is older than the config's plugins need). The installer now installs Neovim 0.12.6 from its pinned, checksum-verified release when the system's is older than 0.11, and the doctor fails on an old Neovim or on errors when it starts.
+- A fresh WSL install needs only one restart. Before, part of `/etc/wsl.conf` (the drive mount options) only applied after a second restart that nothing asked for.
 - On a machine with passwordless sudo, umbra-setup's scan could lose the terminal's answer about its background (so a light terminal did not always get lux preselected) or a key typed in the first second. The scan's `sudo -n true` now runs without a controlling terminal.
 - A machine installed with the work profile stays work when a later run names no profile. Before, `install.sh --yes` or `bootstrap.sh --yes` with no `--profile` installed the personal profile over it. Naming `--profile personal` on a work machine still switches, and now says what changes.
 - The doctor's dev-stack check (`env/wsl/tests/07_devstack.sh`) sometimes reported "No default Node version set in fnm" when one was set.
