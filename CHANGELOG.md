@@ -4,6 +4,10 @@ Notable changes to the Umbra bootstrapper. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+### Changed
+
+- The installer runs umbra-setup 1.0.0 (was 0.6.0), so the scan fix listed under 1.0.0 (the `sudo -n true` without a controlling terminal) now reaches you.
+
 ### Fixed
 
 - On Ubuntu 26.04, whose `date` is uutils coreutils, every event in `~/.local/state/um/setup-*.events` had a malformed timestamp, and some were out of order. Timestamps now come from bash's own clock.
