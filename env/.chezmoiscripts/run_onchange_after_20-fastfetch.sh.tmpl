@@ -1,7 +1,0 @@
-{{- if hasPrefix "wsl-" .os -}}
-#!/usr/bin/env bash
-{{ template "um-env.sh" . }}
-# phase: {{ include "wsl/install/fastfetch.sh" | sha256sum }} fastfetch.sh
-component_enabled fastfetch || phase_skip
-bash "$UM_ENV_DIR/install/fastfetch.sh" --run
-{{- end }}

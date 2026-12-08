@@ -1,7 +1,0 @@
-{{- if hasPrefix "wsl-" .os -}}
-#!/usr/bin/env bash
-{{ template "um-env.sh" . }}
-# phase: {{ include "wsl/install/desktop.sh" | sha256sum }} desktop.sh
-component_enabled desktop || phase_skip
-bash "$UM_ENV_DIR/install/desktop.sh" --run
-{{- end }}

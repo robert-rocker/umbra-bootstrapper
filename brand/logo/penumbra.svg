@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Umbra penumbra">
+  <title>Umbra · Penumbra</title>
+  <defs>
+    <radialGradient id="r" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#07060D"/><stop offset=".42" stop-color="#07060D"/><stop offset="1" stop-color="#8F73FF" stop-opacity=".4"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" fill="url(#r)"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#8F73FF" stroke-opacity=".35" stroke-width="1.5"/>
+  <circle cx="60" cy="60" r="40" fill="none" stroke="#8F73FF" stroke-opacity=".6" stroke-width="1.5"/>
+  <circle cx="60" cy="60" r="26" fill="#07060D" stroke="#8F73FF" stroke-width="2.5"/>
+  <circle cx="106.8" cy="33" r="4.5" fill="#2BE4FF"/>
+</svg>

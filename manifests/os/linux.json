@@ -1,0 +1,75 @@
+{
+  "os": "linux",
+  "packages": [
+    {
+      "id": "git",
+      "component": "base",
+      "command": "git",
+      "packages": {
+        "apt": "git",
+        "pacman": "git",
+        "dnf": "git"
+      },
+      "required": true,
+      "work_safe": true,
+      "description": "Git version control"
+    },
+    {
+      "id": "curl",
+      "component": "base",
+      "command": "curl",
+      "packages": {
+        "apt": "curl",
+        "pacman": "curl",
+        "dnf": "curl"
+      },
+      "required": true,
+      "work_safe": true,
+      "description": "HTTP transfer utility"
+    },
+    {
+      "id": "build-tools",
+      "component": "base",
+      "packages": {
+        "apt": "build-essential",
+        "pacman": "base-devel",
+        "dnf": "@development-tools"
+      },
+      "targets": ["linux-native", "wsl"],
+      "required": true,
+      "work_safe": true,
+      "description": "Base compiler and build utilities"
+    },
+    {
+      "id": "zsh",
+      "component": "shell",
+      "command": "zsh",
+      "packages": {
+        "apt": "zsh",
+        "pacman": "zsh",
+        "dnf": "zsh"
+      },
+      "required": true,
+      "work_safe": true,
+      "description": "Z shell"
+    }
+  ],
+  "os_hooks": [
+    {
+      "id": "wsl-conf",
+      "component": "base",
+      "targets": ["wsl"],
+      "target_path": "/etc/wsl.conf",
+      "work_safe": true,
+      "description": "Configure WSL systemd and default user settings"
+    },
+    {
+      "id": "omarchy-lua-layer",
+      "component": "desktop",
+      "targets": ["omarchy"],
+      "target_path": "~/.config/hypr/umbra.lua",
+      "work_safe": true,
+      "description": "Additive Omarchy Hyprland/Waybar Lua override layer (never modifies Omarchy base files)"
+    }
+  ]
+}

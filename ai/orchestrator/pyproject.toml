@@ -1,0 +1,30 @@
+[project]
+name = "umbra-orchestrator"
+version = "0.1.0"
+description = "Takes JIRA Tickets to a local commit through Gates, pausing for the operator (ADR 0054)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.28",
+    "langgraph>=1.2",
+    "langgraph-checkpoint-sqlite>=3.1",
+    "pydantic>=2.12",
+]
+
+[project.optional-dependencies]
+# Only the ui service needs Streamlit (and its pandas and pyarrow); the scout and the worker do not.
+ui = ["streamlit>=1.60"]
+
+[project.scripts]
+umbra-orchestrator = "umbra_orchestrator.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=9"]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

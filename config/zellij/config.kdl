@@ -1,0 +1,23 @@
+// Umbra Zellij configuration (ADR 0050: plain shared config)
+// Docs: https://zellij.dev/documentation/configuration
+
+theme "{{THEME_NAME}}"
+default_shell "zsh"
+
+pane_frames true
+mouse_mode true
+scroll_buffer_size 100000
+copy_on_select true
+styled_underlines true
+session_serialization true
+
+keybinds {
+    shared_except "locked" {
+        bind "Alt n" { NewPane; }
+        bind "Alt t" { NewTab; }
+        bind "Alt h" { MoveFocusOrTab "Left"; }
+        bind "Alt l" { MoveFocusOrTab "Right"; }
+        bind "Alt j" { MoveFocus "Down"; }
+        bind "Alt k" { MoveFocus "Up"; }
+    }
+}

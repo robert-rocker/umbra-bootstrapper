@@ -1,0 +1,34 @@
+# ~/.config/umbra/orchestrator.toml — the Orchestrator's settings (docs/plans/consolidation.md §4).
+# The JIRA token is not here: it goes in ~/.config/umbra/secrets.env (mode 600) as JIRA_TOKEN.
+# The Mode is not here either: it is the environment's (`umbra mode`, ADR 0055).
+
+[jira]
+url = "https://example.atlassian.net"
+project = "PROJ"          # required: your JIRA project key
+label = "agent-ok"        # only Tickets with this label are Claimed
+status = "Open"           # ...unassigned, in this status
+# ac_field = "customfield_10050"   # the Acceptance Criteria field, if the project has one;
+                                   # otherwise the description's "Acceptance Criteria" section
+# *.atlassian.net is Cloud: secrets.env needs JIRA_EMAIL and JIRA_TOKEN (an API token).
+# Any other URL is Server or Data Center: JIRA_TOKEN is a personal access token.
+poll_minutes = 5
+transport = "rest"        # or "mcp": Atlassian's MCP server, company account only (ADR 0056)
+
+# The Profile each Gate runs with (`um ai profile ls`).
+[profiles]
+identification = "deep"
+planning = "deep"
+verification = "build"
+
+# Active Projects: a Ticket is Claimed only when its title, description or components match one
+# by name, alias or keyword. Each Run works in its own git worktree of `path`, on agent/<KEY>.
+# `setup` runs once in a new worktree; it defaults to installing from the lockfile (npm ci,
+# pnpm install --frozen-lockfile, ...). `verify` defaults to the lint, typecheck and test scripts
+# of package.json. Both run with bash in the worktree, with CI=true.
+[[projects]]
+name = "checkout"
+path = "~/work/checkout"
+aliases = ["checkout-mfe"]
+keywords = ["cart", "payment"]
+# setup = ["pnpm install --frozen-lockfile"]
+# verify = ["pnpm lint", "pnpm typecheck", "pnpm test"]

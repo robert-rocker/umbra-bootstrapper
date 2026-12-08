@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Umbra monogram U">
+  <title>Umbra · Monograma U</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#8F73FF"/><stop offset=".55" stop-color="#FF4FAE"/><stop offset="1" stop-color="#FFC857"/>
+    </linearGradient>
+  </defs>
+  <path d="M28 18 V64 a32 32 0 0 0 64 0 V18" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="60" cy="52" r="18" fill="url(#g)"/>
+  <circle cx="57.5" cy="54.5" r="15" fill="#07060D"/>
+  <circle cx="72.7" cy="39.3" r="2" fill="#FFFFFF"/>
+</svg>

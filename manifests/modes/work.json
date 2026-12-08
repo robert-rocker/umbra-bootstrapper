@@ -1,0 +1,20 @@
+{
+  "name": "work",
+  "description": "Strict work boundary (ADR 0007 / ADR 0050): no personal AI accounts, no external MCP servers, work-safe tools only.",
+  "default_components": [
+    "base",
+    "shell",
+    "prompt",
+    "editor",
+    "multiplexer",
+    "tools",
+    "lang",
+    "k8s",
+    "desktop"
+  ],
+  "blocked_tools": [
+    "opencode"
+  ],
+  "allow_personal_accounts": false,
+  "allow_external_mcp": false
+}

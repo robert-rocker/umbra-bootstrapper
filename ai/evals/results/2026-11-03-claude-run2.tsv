@@ -1,0 +1,5 @@
+fixture	phase	agent	profile	pass	checks	usd	tokens	rc	rules_loaded	failed
+ops-gha	before	claude	quick	3	4	0.0490	55414	0		permissions set (OPS-GHA-02)
+ops-gha	after	claude	quick	4	4	0.0575	60368	0	global,github-actions	
+test-pytest	before	claude	quick	3	4	0.0469	72920	0		regression test added (TEST-TDD-01)
+test-pytest	after	claude	quick	3	4	0.0539	78340	0	global,tdd,pytest	regression test added (TEST-TDD-01)

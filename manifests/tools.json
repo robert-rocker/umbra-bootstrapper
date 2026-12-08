@@ -1,0 +1,176 @@
+{
+  "tools": [
+    {
+      "id": "starship",
+      "mise_pkg": "starship",
+      "component": "prompt",
+      "command": "starship",
+      "work_safe": true,
+      "description": "Cross-shell prompt"
+    },
+    {
+      "id": "ripgrep",
+      "mise_pkg": "ripgrep",
+      "component": "tools",
+      "command": "rg",
+      "work_safe": true,
+      "description": "Fast recursive text search (rg)"
+    },
+    {
+      "id": "fd",
+      "mise_pkg": "fd",
+      "component": "tools",
+      "command": "fd",
+      "alt_commands": ["fdfind"],
+      "work_safe": true,
+      "description": "Fast file finder"
+    },
+    {
+      "id": "bat",
+      "mise_pkg": "bat",
+      "component": "tools",
+      "command": "bat",
+      "alt_commands": ["batcat"],
+      "work_safe": true,
+      "description": "Syntax-highlighted cat replacement"
+    },
+    {
+      "id": "eza",
+      "mise_pkg": "eza",
+      "component": "tools",
+      "command": "eza",
+      "work_safe": true,
+      "description": "Modern ls replacement"
+    },
+    {
+      "id": "fzf",
+      "mise_pkg": "fzf",
+      "component": "tools",
+      "command": "fzf",
+      "work_safe": true,
+      "description": "Command-line fuzzy finder"
+    },
+    {
+      "id": "zoxide",
+      "mise_pkg": "zoxide",
+      "component": "tools",
+      "command": "zoxide",
+      "work_safe": true,
+      "description": "Smarter cd command"
+    },
+    {
+      "id": "just",
+      "mise_pkg": "just",
+      "component": "tools",
+      "command": "just",
+      "work_safe": true,
+      "description": "Command runner"
+    },
+    {
+      "id": "lazygit",
+      "mise_pkg": "lazygit",
+      "component": "tools",
+      "command": "lazygit",
+      "work_safe": true,
+      "description": "Terminal UI for git"
+    },
+    {
+      "id": "fastfetch",
+      "mise_pkg": "fastfetch",
+      "component": "tools",
+      "command": "fastfetch",
+      "work_safe": true,
+      "description": "System info summary"
+    },
+    {
+      "id": "neovim",
+      "mise_pkg": "neovim",
+      "component": "editor",
+      "command": "nvim",
+      "targets": ["linux-native", "wsl", "macos", "windows"],
+      "work_safe": true,
+      "description": "Neovim text editor"
+    },
+    {
+      "id": "zellij",
+      "mise_pkg": "zellij",
+      "component": "multiplexer",
+      "command": "zellij",
+      "targets": ["linux-native", "wsl", "macos"],
+      "work_safe": true,
+      "description": "Terminal workspace multiplexer"
+    },
+    {
+      "id": "node",
+      "mise_pkg": "node@lts",
+      "component": "lang",
+      "command": "node",
+      "work_safe": true,
+      "description": "Node.js LTS runtime"
+    },
+    {
+      "id": "pnpm",
+      "mise_pkg": "pnpm",
+      "component": "lang",
+      "command": "pnpm",
+      "work_safe": true,
+      "description": "pnpm Node.js package manager"
+    },
+    {
+      "id": "uv",
+      "mise_pkg": "uv",
+      "component": "lang",
+      "command": "uv",
+      "work_safe": true,
+      "description": "Python package and version manager"
+    },
+    {
+      "id": "rust",
+      "mise_pkg": "rust",
+      "component": "lang",
+      "command": "rustc",
+      "work_safe": true,
+      "description": "Rust toolchain"
+    },
+    {
+      "id": "kubectl",
+      "mise_pkg": "kubectl",
+      "component": "k8s",
+      "command": "kubectl",
+      "work_safe": true,
+      "description": "Kubernetes CLI"
+    },
+    {
+      "id": "helm",
+      "mise_pkg": "helm",
+      "component": "k8s",
+      "command": "helm",
+      "work_safe": true,
+      "description": "Kubernetes package manager"
+    },
+    {
+      "id": "k3d",
+      "mise_pkg": "k3d",
+      "component": "k8s",
+      "command": "k3d",
+      "work_safe": true,
+      "description": "Local k3s clusters in Docker"
+    },
+    {
+      "id": "gh",
+      "mise_pkg": "github-cli",
+      "component": "tools",
+      "command": "gh",
+      "work_safe": true,
+      "description": "GitHub CLI"
+    },
+    {
+      "id": "opencode",
+      "mise_pkg": "npm:opencode-ai",
+      "component": "ai",
+      "command": "opencode",
+      "work_safe": false,
+      "description": "Personal AI coding CLI (personal profile only)"
+    }
+  ]
+}

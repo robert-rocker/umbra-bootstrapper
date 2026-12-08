@@ -1,8 +1,0 @@
-{{- /* Generated colors (ADR 0013): source themes/shell/colors*.fish. Variant from the `theme` value (ADR 0025); unknown names use umbra. */ -}}
-{{- if eq .theme "void" -}}
-{{ include "../themes/shell/colors-void.fish" -}}
-{{- else if eq .theme "lux" -}}
-{{ include "../themes/shell/colors-lux.fish" -}}
-{{- else -}}
-{{ include "../themes/shell/colors.fish" -}}
-{{- end -}}

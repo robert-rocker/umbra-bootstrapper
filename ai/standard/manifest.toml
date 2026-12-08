@@ -1,0 +1,262 @@
+# AI-Standard manifest (ADR 0028). One entry per canonical file. tools/generate.py builds every
+# adapter from this; tools/check.py checks budgets, conflicts and duplication against it.
+# layer: global (always) | path (loaded for matching files) | workflow (on demand).
+# Budgets (decision 22, estimate = chars / 4): always-loaded 2,500 per agent; path 1,200; workflow 3,000.
+
+[budget]
+always = 2500
+path = 1200
+workflow = 3000
+
+# Paths used by the conflict check: two path files conflict when both match one of these paths
+# and share a rule key without an `overrides <ID>`.
+[samples]
+paths = [
+  "src/app/users/user-list.component.ts", "src/app/users/user-list.component.html", "src/app/users/users.service.ts",
+  "src/components/UserList.tsx", "app/users/page.tsx", "src/routes/users/+page.svelte", "src/routes/users/+page.server.ts",
+  "src/lib/users.svelte.ts", "src/app/pages/users.page.ts", "src/server/routes/users.ts",
+  "server/src/users/users.controller.ts", "server/src/users/create-user.dto.ts", "server/src/plugins/db.ts",
+  "app/users/views.py", "app/users/models.py", "app/users/migrations/0002_email.py",
+  "src/main/java/app/UserController.java", "src/test/java/app/UserControllerTest.java",
+  ".github/workflows/ci.yml", "Dockerfile", "compose.yml", "charts/app/values.yaml", "k8s/deploy.yaml", ".env.example",
+  "src/users/users.test.ts", "e2e/users.e2e.ts", "tests/test_users.py",
+]
+
+[[file]]
+id = "persona"
+path = "global/persona.md"
+layer = "global"
+
+[[file]]
+id = "safety"
+path = "global/safety.md"
+layer = "global"
+
+[[file]]
+id = "work-mode"
+path = "global/work-mode.md"
+layer = "global"
+
+[[file]]
+id = "frontend-core"
+path = "frontend/core.md"
+layer = "path"
+globs = ["**/*.tsx", "**/*.jsx", "**/*.svelte", "**/*.vue", "**/*.html", "**/*.css", "**/*.scss", "src/app/**/*.ts", "src/components/**", "src/routes/**", "src/lib/**", "app/**/*.ts", "pages/**", "components/**"]
+description = "Frontend rules for any framework: strict typing, no I/O in views, accessibility, behavior tests."
+stack = "frontend"
+
+[[file]]
+id = "react"
+path = "frontend/react.md"
+layer = "path"
+globs = ["**/*.tsx", "**/*.jsx"]
+description = "React rules: hooks, effects only for external sync, stable keys."
+stack = "react"
+
+[[file]]
+id = "nextjs"
+path = "frontend/nextjs.md"
+layer = "path"
+globs = ["app/**", "pages/**", "next.config.*", "middleware.*"]
+description = "Next.js rules: server components by default, no secrets in client code, validated server actions."
+stack = "nextjs"
+
+[[file]]
+id = "svelte"
+path = "frontend/svelte.md"
+layer = "path"
+globs = ["**/*.svelte", "**/*.svelte.ts", "**/*.svelte.js"]
+description = "Svelte 5 rules: runes, $effect only for external sync, keyed each blocks."
+stack = "svelte"
+
+[[file]]
+id = "sveltekit"
+path = "frontend/sveltekit.md"
+layer = "path"
+globs = ["src/routes/**", "src/hooks.*", "svelte.config.*"]
+description = "SvelteKit rules: data from load and actions, server-only code in server files."
+stack = "sveltekit"
+
+[[file]]
+id = "angular"
+path = "frontend/angular.md"
+layer = "path"
+globs = ["**/*.component.ts", "**/*.component.html", "src/app/**/*.service.ts", "**/*.directive.ts", "**/*.pipe.ts", "**/*.store.ts"]
+description = "Angular rules: no leaking subscriptions, signals one way, strict templates, OnPush standalone components, no I/O in components."
+stack = "angular"
+
+[[file]]
+id = "analog"
+path = "frontend/analog.md"
+layer = "path"
+globs = ["src/app/pages/**", "src/server/**"]
+description = "Analog rules: file-based pages with server loads, validated API routes."
+stack = "analog"
+
+[[file]]
+id = "backend-core"
+path = "backend/core.md"
+layer = "path"
+globs = ["server/**", "api/**", "**/*.controller.ts", "**/*.dto.ts", "**/views.py", "**/models.py", "**/migrations/**", "**/*Controller.java", "src/main/**"]
+description = "Backend rules for any stack: contract first, validated input, no dual writes, bounded calls, Problem Details errors, reversible migrations."
+stack = "backend"
+
+[[file]]
+id = "node"
+path = "backend/node.md"
+layer = "path"
+globs = ["server/**/*.ts", "server/**/*.js", "api/**/*.ts", "api/**/*.js"]
+description = "Node.js server rules: no floating promises, config validated at startup, LTS."
+stack = "node"
+
+[[file]]
+id = "nestjs"
+path = "backend/nestjs.md"
+layer = "path"
+globs = ["**/*.module.ts", "**/*.controller.ts", "**/*.dto.ts", "server/**/*.service.ts"]
+description = "NestJS rules: validated DTOs, thin controllers, exception filter with Problem Details."
+stack = "nestjs"
+
+[[file]]
+id = "fastify"
+path = "backend/fastify.md"
+layer = "path"
+globs = ["**/plugins/**", "server/**/routes/**"]
+description = "Fastify rules: JSON schema per route, encapsulated plugins."
+stack = "fastify"
+
+[[file]]
+id = "django"
+path = "backend/django.md"
+layer = "path"
+globs = ["**/views.py", "**/models.py", "**/serializers.py", "**/forms.py", "**/migrations/*.py", "**/settings*.py"]
+description = "Django rules: forms or serializers for input, no N+1, migrations in the PR, settings from the environment."
+stack = "django"
+
+[[file]]
+id = "spring-boot"
+path = "backend/spring-boot.md"
+layer = "path"
+globs = ["src/main/**/*.java", "src/main/**/*.kt", "**/application*.yml", "**/application*.properties"]
+description = "Spring Boot rules: validated DTOs, constructor injection, transactions on services, ProblemDetail errors."
+stack = "spring-boot"
+
+[[file]]
+id = "github-actions"
+path = "ops/github-actions.md"
+layer = "path"
+globs = [".github/workflows/*.yml", ".github/workflows/*.yaml", "**/action.yml"]
+description = "GitHub Actions rules: SHA-pinned actions, least permissions, safe secrets."
+stack = "github-actions"
+
+[[file]]
+id = "containers"
+path = "ops/containers.md"
+layer = "path"
+globs = ["**/Dockerfile*", "**/*.dockerfile", "**/compose*.yml", "**/docker-compose*.yml"]
+description = "Container rules: digest-pinned images, non-root, health checks and limits, promote one image."
+stack = "containers"
+
+[[file]]
+id = "kubernetes"
+path = "ops/kubernetes.md"
+layer = "path"
+globs = ["charts/**", "k8s/**", "**/Chart.yaml"]
+description = "Kubernetes rules: probes and limits, restricted pods, reversible deploys, observability with the feature."
+stack = "kubernetes"
+
+[[file]]
+id = "secrets"
+path = "ops/secrets.md"
+layer = "path"
+globs = ["**/.env*", "**/*.tfvars", "**/values*.yaml", "config/**"]
+description = "Secrets and environments: secret store only, infrastructure as code, least privilege."
+stack = "ops"
+
+[[file]]
+id = "tdd"
+path = "test/tdd.md"
+layer = "path"
+globs = ["**/*.test.*", "**/*.spec.*", "**/test_*.py", "**/*_test.py", "**/*Test.java", "**/*IT.java", "tests/**", "e2e/**"]
+description = "Test rules: test first, behavior over implementation, deterministic, nothing disabled, real boundaries."
+stack = "test"
+
+[[file]]
+id = "vitest"
+path = "test/vitest.md"
+layer = "path"
+globs = ["**/*.test.ts", "**/*.spec.ts", "**/*.test.tsx", "**/vitest.config.*"]
+description = "Vitest rules: fake timers, boundary-only mocks reset between tests."
+stack = "vitest"
+
+[[file]]
+id = "playwright"
+path = "test/playwright.md"
+layer = "path"
+globs = ["e2e/**", "**/*.e2e.ts", "**/playwright.config.*"]
+description = "Playwright rules: user-facing locators, web-first assertions, isolated tests."
+stack = "playwright"
+
+[[file]]
+id = "pytest"
+path = "test/pytest.md"
+layer = "path"
+globs = ["**/test_*.py", "**/*_test.py", "**/conftest.py"]
+description = "pytest rules: narrow fixtures, parametrized cases."
+stack = "pytest"
+
+[[file]]
+id = "junit"
+path = "test/junit.md"
+layer = "path"
+globs = ["**/*Test.java", "**/*IT.java", "**/*Test.kt"]
+description = "JUnit rules: one behavior per test, Testcontainers for integration tests."
+stack = "junit"
+
+[[file]]
+id = "plan"
+path = "workflows/plan.md"
+layer = "workflow"
+agent = "planner"
+
+[[file]]
+id = "review"
+path = "workflows/review.md"
+layer = "workflow"
+agent = "reviewer"
+
+[[file]]
+id = "tdd-loop"
+path = "workflows/tdd-loop.md"
+layer = "workflow"
+
+[[file]]
+id = "write-tests"
+path = "workflows/write-tests.md"
+layer = "workflow"
+agent = "test-writer"
+
+[[file]]
+id = "adr"
+path = "workflows/adr.md"
+layer = "workflow"
+
+[[file]]
+id = "handoff"
+path = "workflows/handoff.md"
+layer = "workflow"
+
+[[file]]
+id = "resume"
+path = "workflows/resume.md"
+layer = "workflow"
+
+[[file]]
+id = "release"
+path = "workflows/release.md"
+layer = "workflow"
+
+[[file]]
+id = "gated-run"
+path = "workflows/gated-run.md"
+layer = "workflow"

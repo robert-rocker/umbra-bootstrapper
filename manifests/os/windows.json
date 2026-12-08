@@ -1,0 +1,74 @@
+{
+  "os": "windows",
+  "packages": [
+    {
+      "id": "git",
+      "component": "base",
+      "command": "git",
+      "packages": {
+        "winget": "Git.Git"
+      },
+      "required": true,
+      "work_safe": true,
+      "description": "Git for Windows"
+    },
+    {
+      "id": "pwsh",
+      "component": "shell",
+      "command": "pwsh",
+      "packages": {
+        "winget": "Microsoft.PowerShell"
+      },
+      "required": true,
+      "work_safe": true,
+      "description": "PowerShell 7"
+    },
+    {
+      "id": "windows-terminal",
+      "component": "desktop",
+      "command": "wt",
+      "packages": {
+        "winget": "Microsoft.WindowsTerminal"
+      },
+      "work_safe": true,
+      "description": "Windows Terminal"
+    },
+    {
+      "id": "powertoys",
+      "component": "desktop",
+      "packages": {
+        "winget": "Microsoft.PowerToys"
+      },
+      "work_safe": true,
+      "description": "Microsoft PowerToys"
+    },
+    {
+      "id": "glazewm",
+      "component": "desktop",
+      "command": "glazewm",
+      "packages": {
+        "winget": "glzr-io.glazewm"
+      },
+      "work_safe": true,
+      "description": "GlazeWM tiling window manager"
+    }
+  ],
+  "os_hooks": [
+    {
+      "id": "windows-terminal-fragment",
+      "component": "desktop",
+      "targets": ["windows"],
+      "target_path": "%LOCALAPPDATA%\\Microsoft\\Windows Terminal\\Fragments\\Umbra\\umbra.json",
+      "work_safe": true,
+      "description": "Install Umbra color schemes and profile fragment for Windows Terminal"
+    },
+    {
+      "id": "powershell-profile",
+      "component": "shell",
+      "targets": ["windows"],
+      "target_path": "%USERPROFILE%\\Documents\\PowerShell\\Microsoft.PowerShell_profile.ps1",
+      "work_safe": true,
+      "description": "Wire Starship prompt and Umbra aliases into PowerShell 7 $PROFILE"
+    }
+  ]
+}

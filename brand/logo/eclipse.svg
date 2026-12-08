@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Umbra eclipse">
+  <title>Umbra · Eclipse</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#8F73FF"/><stop offset=".55" stop-color="#FF4FAE"/><stop offset="1" stop-color="#FFC857"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="spark" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  </defs>
+  <circle cx="60" cy="60" r="42" fill="url(#g)" filter="url(#blur)" opacity=".75"/>
+  <circle cx="60" cy="60" r="42" fill="url(#g)"/>
+  <circle cx="57.5" cy="62.5" r="38" fill="#07060D"/>
+  <circle cx="89.7" cy="30.3" r="6" fill="#FFFFFF" opacity=".55" filter="url(#spark)"/>
+  <circle cx="89.7" cy="30.3" r="2.3" fill="#FFFFFF"/>
+</svg>

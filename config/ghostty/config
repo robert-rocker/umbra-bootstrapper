@@ -1,0 +1,9 @@
+# Umbra Ghostty configuration (ADR 0050: plain shared config for Linux and macOS)
+theme = {{THEME_NAME}}
+font-family = JetBrainsMono Nerd Font
+font-size = 12
+window-padding-x = 12
+window-padding-y = 8
+cursor-style = block
+shell-integration = detect
+config-file = ?config.local

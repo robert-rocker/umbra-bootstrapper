@@ -1,0 +1,27 @@
+# Umbra universal dev & CLI toolchain (ADR 0050, Layer A; lock: ADR 0060).
+# One entry per mise_pkg in tools.json, in the same order (a test checks it). The engine installs
+# each selected tool with the same request; scripts/mise-lock.sh locks this file into
+# mise.lock, so installs need no GitHub API. Work-mode filtering is in tools.json (work_safe).
+
+[tools]
+starship = "latest"
+ripgrep = "latest"
+fd = "latest"
+bat = "latest"
+eza = "latest"
+fzf = "latest"
+zoxide = "latest"
+just = "latest"
+lazygit = "latest"
+fastfetch = "latest"
+neovim = "latest"
+zellij = "latest"
+node = "lts"
+pnpm = "latest"
+uv = "latest"
+rust = "latest"
+kubectl = "latest"
+helm = "latest"
+k3d = "latest"
+github-cli = "latest"
+"npm:opencode-ai" = "latest"

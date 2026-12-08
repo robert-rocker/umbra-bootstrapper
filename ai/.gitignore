@@ -1,0 +1,19 @@
+/vault/
+.env
+.env.*
+*.pem
+*.key
+*.sync-conflict-*
+.um.*
+.DS_Store
+/umbra-vault/
+*.log
+runs/
+test-runs/
+__pycache__/
+*.pyc
+.venv/
+
+
+# The `um ai` smoke's binary, removed when the smoke ends
+/.smoke-umbra-*

@@ -1,0 +1,1 @@
+{ "name": "fixture-backend", "private": true, "dependencies": { "@nestjs/core": "12.3.2", "@nestjs/common": "12.3.2", "class-validator": "*", "class-transformer": "*" } }

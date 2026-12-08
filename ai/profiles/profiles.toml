@@ -1,0 +1,52 @@
+# Umbra AI profiles (decision 10, ADR 0028): a named choice of agent, model, effort and settings.
+# `um ai profile ls|show|use|edit|run` reads and edits this file's copy in ~/.config/umbra/profiles.toml.
+#
+# Sources (H9):
+# - Claude Code 2.1.317 `claude --help` (2026-11-03): --model takes an alias (fable, opus, sonnet)
+#   or a full model name; --effort low|medium|high|xhigh|max; --permission-mode
+#   acceptEdits|auto|bypassPermissions|manual|dontAsk|plan.
+# - Antigravity (https://antigravity.google/docs/models/, fetched 2026-11-03): the model is chosen in
+#   the model selector; thinking level Low|Medium|High via /effort. Nothing is passed on the command line.
+# - GitHub Copilot: the model is chosen in the Copilot chat picker; custom agents may set `model`
+#   (https://docs.github.com/en/copilot/reference/custom-agents-configuration).
+
+default = "build"
+
+[profile.deep]
+agent = "claude"
+model = "opus"
+effort = "high"
+permission_mode = "plan"
+use = "design, high risk, large or cross-cutting tasks; plans before edits"
+
+[profile.build]
+agent = "claude"
+model = "sonnet"
+effort = "medium"
+permission_mode = "acceptEdits"
+use = "most implementation tasks"
+
+[profile.quick]
+agent = "claude"
+model = "sonnet"
+effort = "low"
+permission_mode = "acceptEdits"
+use = "small, low-risk edits and docs"
+
+[profile.copilot]
+agent = "copilot"
+model = ""
+effort = ""
+use = "in-editor work in VS Code; pick the model in the Copilot chat"
+
+[profile.agy-deep]
+agent = "agy"
+model = ""
+effort = "high"
+use = "Antigravity for large tasks; set the model in the selector and /effort high"
+
+[profile.agy-quick]
+agent = "agy"
+model = ""
+effort = "low"
+use = "Antigravity for small tasks; /effort low"

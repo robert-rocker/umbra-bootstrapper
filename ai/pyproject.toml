@@ -1,0 +1,5 @@
+# The uv workspace of the AI side (ADR 0052): one lock for its Python projects. A virtual root, so
+# it is not a package itself. context/ and, since M3, orchestrator/ (ADR 0054). The AI-Standard's
+# tools/ stay stdlib-only scripts run with `python3 -I` and are not members.
+[tool.uv.workspace]
+members = ["context", "orchestrator"]

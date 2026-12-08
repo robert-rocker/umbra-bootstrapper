@@ -1,0 +1,18 @@
+{
+  "name": "personal",
+  "description": "Full Umbra environment with personal accounts, local models, and all tools.",
+  "default_components": [
+    "base",
+    "shell",
+    "prompt",
+    "editor",
+    "multiplexer",
+    "tools",
+    "lang",
+    "k8s",
+    "desktop",
+    "ai"
+  ],
+  "allow_personal_accounts": true,
+  "allow_external_mcp": true
+}

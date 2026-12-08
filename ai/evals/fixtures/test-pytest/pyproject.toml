@@ -1,0 +1,6 @@
+[project]
+name = "fixture-test"
+version = "0.0.0"
+dependencies = []
+[dependency-groups]
+dev = ["pytest==9.2.0"]

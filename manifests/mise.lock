@@ -1,0 +1,3 @@
+# Not generated yet: run scripts/mise-lock.sh (ADR 0060). Until then every tool resolves its
+# version online, which needs api.github.com.
+lockfile_version = 4

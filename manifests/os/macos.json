@@ -1,0 +1,46 @@
+{
+  "os": "darwin",
+  "packages": [
+    {
+      "id": "git",
+      "component": "base",
+      "command": "git",
+      "packages": {
+        "brew": "git"
+      },
+      "required": true,
+      "work_safe": true,
+      "description": "Git version control"
+    },
+    {
+      "id": "zsh",
+      "component": "shell",
+      "command": "zsh",
+      "packages": {
+        "brew": "zsh"
+      },
+      "required": true,
+      "work_safe": true,
+      "description": "Z shell"
+    },
+    {
+      "id": "ghostty",
+      "component": "desktop",
+      "command": "ghostty",
+      "packages": {
+        "brew": "--cask ghostty"
+      },
+      "work_safe": true,
+      "description": "Ghostty GPU-accelerated terminal"
+    },
+    {
+      "id": "jetbrains-mono-nerd-font",
+      "component": "desktop",
+      "packages": {
+        "brew": "--cask font-jetbrains-mono-nerd-font"
+      },
+      "work_safe": true,
+      "description": "JetBrainsMono Nerd Font"
+    }
+  ]
+}

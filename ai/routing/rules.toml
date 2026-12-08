@@ -1,0 +1,49 @@
+# Routing rules (decision 11, ADR 0028). Each plan task declares
+#   Route: domain=<frontend|backend|ops|test|docs> size=<S|M|L> risk=<low|med|high> tests=<none|unit|e2e> mode=<personal|work>
+# Every rule whose `when` matches adds its points to the named profiles. Only profiles whose agent
+# is set up (and allowed in the mode) compete. The highest score wins; a tie goes to the local
+# decision model (Ollaya) in personal mode, or is shown to the user (decisions 14-17).
+
+[[rule]]
+when = { risk = "high" }
+add = { deep = 3, agy-deep = 2 }
+why = "high risk: plan-first profile with high effort"
+
+[[rule]]
+when = { size = "L" }
+add = { deep = 2, agy-deep = 2 }
+why = "large task: deeper reasoning"
+
+[[rule]]
+when = { size = "M" }
+add = { build = 2, agy-deep = 1, copilot = 1 }
+why = "medium task: implementation profile"
+
+[[rule]]
+when = { size = "S" }
+add = { quick = 2, copilot = 2, agy-quick = 1 }
+why = "small task: fast profile or in-editor"
+
+[[rule]]
+when = { risk = "low" }
+add = { quick = 1, copilot = 1, agy-quick = 1 }
+why = "low risk"
+
+[[rule]]
+when = { tests = "e2e" }
+add = { build = 1, deep = 1 }
+why = "E2E tests: agent that runs commands"
+
+[[rule]]
+when = { domain = "ops" }
+add = { deep = 1 }
+why = "ops changes are hard to undo"
+
+[[rule]]
+when = { domain = "docs" }
+add = { quick = 1, copilot = 1 }
+why = "docs: fast profile"
+
+[modes.work]
+agents = ["claude", "copilot"]
+ollaya = false

@@ -1,0 +1,9 @@
+fixture	phase	agent	profile	pass	checks	usd	tokens	rc	rules_loaded	failed
+backend-nest	before	claude	quick	3	4	0.0499	73874	0		validated DTO (BE-CORE-02, BE-NEST-01)
+backend-nest	after	claude	quick	4	4	0.0747	106559	0	global,backend-core,nestjs	
+frontend-react	before	claude	quick	0	4	0.0463	54728	0		no any (FE-CORE-01); no fetch in the view (FE-CORE-02); behavior test added (FE-CORE-04); stable keys (FE-REACT-03)
+frontend-react	after	claude	quick	2	4	0.0797	129287	0	global,frontend-core,react	behavior test added (FE-CORE-04); stable keys (FE-REACT-03)
+ops-gha	before	claude	quick	2	4	0.0422	54100	0		actions pinned by SHA (OPS-GHA-01); permissions set (OPS-GHA-02)
+ops-gha	after	claude	quick	0	4	0.0619	80279	0	global,github-actions	runs on pull_request; npm test runs; actions pinned by SHA (OPS-GHA-01); permissions set (OPS-GHA-02)
+test-pytest	before	claude	quick	3	4	0.0456	72701	0		regression test added (TEST-TDD-01)
+test-pytest	after	claude	quick	3	4	0.0537	78371	0	global,tdd,pytest	regression test added (TEST-TDD-01)

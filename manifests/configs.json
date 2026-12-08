@@ -1,0 +1,74 @@
+{
+  "configs": [
+    {
+      "id": "starship",
+      "component": "prompt",
+      "source": "config/starship/starship.toml",
+      "destinations": {
+        "default": "~/.config/starship.toml",
+        "windows": "%USERPROFILE%\\.config\\starship.toml"
+      },
+      "work_safe": true,
+      "description": "Starship prompt configuration"
+    },
+    {
+      "id": "zsh",
+      "component": "shell",
+      "source": "config/zsh/zshrc",
+      "destinations": {
+        "linux": "~/.zshrc",
+        "darwin": "~/.zshrc"
+      },
+      "targets": ["linux-native", "wsl", "omarchy", "macos"],
+      "work_safe": true,
+      "description": "Zsh interactive configuration"
+    },
+    {
+      "id": "nvim",
+      "component": "editor",
+      "source": "config/nvim/init.lua",
+      "destinations": {
+        "default": "~/.config/nvim/init.lua",
+        "windows": "%LOCALAPPDATA%\\nvim\\init.lua"
+      },
+      "targets": ["linux-native", "wsl", "macos", "windows"],
+      "work_safe": true,
+      "description": "Neovim configuration"
+    },
+    {
+      "id": "zellij",
+      "component": "multiplexer",
+      "source": "config/zellij/config.kdl",
+      "destinations": {
+        "linux": "~/.config/zellij/config.kdl",
+        "darwin": "~/.config/zellij/config.kdl"
+      },
+      "targets": ["linux-native", "wsl", "macos"],
+      "work_safe": true,
+      "description": "Zellij configuration"
+    },
+    {
+      "id": "ghostty",
+      "component": "desktop",
+      "source": "config/ghostty/config",
+      "destinations": {
+        "linux": "~/.config/ghostty/config",
+        "darwin": "~/.config/ghostty/config"
+      },
+      "targets": ["linux-native", "macos"],
+      "work_safe": true,
+      "description": "Ghostty terminal configuration"
+    },
+    {
+      "id": "fastfetch",
+      "component": "tools",
+      "source": "config/fastfetch/config.jsonc",
+      "destinations": {
+        "default": "~/.config/fastfetch/config.jsonc",
+        "windows": "%USERPROFILE%\\.config\\fastfetch\\config.jsonc"
+      },
+      "work_safe": true,
+      "description": "Fastfetch system summary configuration"
+    }
+  ]
+}

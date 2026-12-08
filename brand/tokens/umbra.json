@@ -1,0 +1,323 @@
+{
+  "name": "umbra",
+  "version": "0.2.0",
+  "tagline": "Dark by default. Sharp by design.",
+  "palette": {
+    "void": {
+      "value": "#07060D",
+      "role": "background, deepest (terminal)"
+    },
+    "umbra": {
+      "value": "#0E0B1A",
+      "role": "background, panels and editor"
+    },
+    "penumbra": {
+      "value": "#171329",
+      "role": "raised surfaces"
+    },
+    "dusk": {
+      "value": "#241E3D",
+      "role": "borders and dividers"
+    },
+    "ash": {
+      "value": "#8A84A8",
+      "role": "secondary text"
+    },
+    "starlight": {
+      "value": "#E8E4F7",
+      "role": "primary text"
+    },
+    "ultraviolet": {
+      "value": "#8F73FF",
+      "role": "primary accent: selection, links, active border"
+    },
+    "plasma": {
+      "value": "#FF4FAE",
+      "role": "secondary accent: prompt, emphasis"
+    },
+    "ion": {
+      "value": "#2BE4FF",
+      "role": "info, cursor, paths"
+    },
+    "corona": {
+      "value": "#FFC857",
+      "role": "highlight and warnings"
+    },
+    "ok": {
+      "value": "#3DF5A0",
+      "role": "success"
+    },
+    "error": {
+      "value": "#FF5C7A",
+      "role": "failure, overdue"
+    },
+    "link": {
+      "value": "#6C9BFF",
+      "role": "ANSI blue, syntax"
+    },
+    "white": {
+      "value": "#FFFFFF",
+      "role": "logo highlights"
+    },
+    "dawn": {
+      "value": "#F7F5FE",
+      "role": "lux background"
+    },
+    "mist": {
+      "value": "#EAE7F8",
+      "role": "lux raised surfaces"
+    },
+    "haze": {
+      "value": "#D2CDE4",
+      "role": "lux borders and selection"
+    },
+    "shade": {
+      "value": "#4A4165",
+      "role": "lux ANSI bright white (strong text)"
+    },
+    "ashLux": {
+      "value": "#6A6486",
+      "role": "lux secondary text"
+    },
+    "ultravioletLux": {
+      "value": "#7050D9",
+      "role": "lux primary accent"
+    },
+    "plasmaLux": {
+      "value": "#C90080",
+      "role": "lux secondary accent"
+    },
+    "ionLux": {
+      "value": "#027382",
+      "role": "lux info and cursor"
+    },
+    "coronaLux": {
+      "value": "#886305",
+      "role": "lux warnings"
+    },
+    "okLux": {
+      "value": "#067849",
+      "role": "lux success"
+    },
+    "errorLux": {
+      "value": "#C7214D",
+      "role": "lux failure"
+    },
+    "linkLux": {
+      "value": "#3A65C3",
+      "role": "lux ANSI blue, syntax"
+    },
+    "plasmaLuxBright": {
+      "value": "#F646A6",
+      "role": "lux ANSI bright magenta"
+    },
+    "ionLuxBright": {
+      "value": "#009CB0",
+      "role": "lux ANSI bright cyan"
+    },
+    "coronaLuxBright": {
+      "value": "#B68607",
+      "role": "lux ANSI bright yellow"
+    },
+    "okLuxBright": {
+      "value": "#07A365",
+      "role": "lux ANSI bright green"
+    },
+    "errorLuxBright": {
+      "value": "#F65373",
+      "role": "lux ANSI bright red"
+    },
+    "linkLuxBright": {
+      "value": "#5D8BEE",
+      "role": "lux ANSI bright blue"
+    }
+  },
+  "roles": "Each variant maps these roles to palette names: bgDeep, bg, surface, border, fgMuted, fg, accent, accent2, info, warn, ok, error, link, selection, cursor.",
+  "variants": {
+    "umbra": {
+      "kind": "dark",
+      "label": "Umbra",
+      "roles": {
+        "bgDeep": "void",
+        "bg": "umbra",
+        "surface": "penumbra",
+        "border": "dusk",
+        "fgMuted": "ash",
+        "fg": "starlight",
+        "accent": "ultraviolet",
+        "accent2": "plasma",
+        "info": "ion",
+        "warn": "corona",
+        "ok": "ok",
+        "error": "error",
+        "link": "link",
+        "selection": "dusk",
+        "cursor": "ion"
+      },
+      "ansi": {
+        "normal": [
+          "#171329",
+          "#FF5C7A",
+          "#3DF5A0",
+          "#FFC857",
+          "#6C9BFF",
+          "#FF4FAE",
+          "#2BE4FF",
+          "#C9C4E0"
+        ],
+        "bright": [
+          "#6B6390",
+          "#FF8097",
+          "#7DFFC0",
+          "#FFD98A",
+          "#98B7FF",
+          "#FF7FC4",
+          "#7DEEFF",
+          "#E8E4F7"
+        ]
+      }
+    },
+    "void": {
+      "kind": "dark",
+      "label": "Umbra Void",
+      "roles": {
+        "bgDeep": "void",
+        "bg": "void",
+        "surface": "umbra",
+        "border": "dusk",
+        "fgMuted": "ash",
+        "fg": "starlight",
+        "accent": "ultraviolet",
+        "accent2": "plasma",
+        "info": "ion",
+        "warn": "corona",
+        "ok": "ok",
+        "error": "error",
+        "link": "link",
+        "selection": "dusk",
+        "cursor": "ion"
+      },
+      "ansi": {
+        "normal": [
+          "#171329",
+          "#FF5C7A",
+          "#3DF5A0",
+          "#FFC857",
+          "#6C9BFF",
+          "#FF4FAE",
+          "#2BE4FF",
+          "#C9C4E0"
+        ],
+        "bright": [
+          "#6B6390",
+          "#FF8097",
+          "#7DFFC0",
+          "#FFD98A",
+          "#98B7FF",
+          "#FF7FC4",
+          "#7DEEFF",
+          "#E8E4F7"
+        ]
+      }
+    },
+    "lux": {
+      "kind": "light",
+      "label": "Umbra Lux",
+      "roles": {
+        "bgDeep": "mist",
+        "bg": "dawn",
+        "surface": "mist",
+        "border": "haze",
+        "fgMuted": "ashLux",
+        "fg": "penumbra",
+        "accent": "ultravioletLux",
+        "accent2": "plasmaLux",
+        "info": "ionLux",
+        "warn": "coronaLux",
+        "ok": "okLux",
+        "error": "errorLux",
+        "link": "linkLux",
+        "selection": "haze",
+        "cursor": "ionLux"
+      },
+      "ansi": {
+        "normal": [
+          "#171329",
+          "#C7214D",
+          "#067849",
+          "#886305",
+          "#3A65C3",
+          "#C90080",
+          "#027382",
+          "#6A6486"
+        ],
+        "bright": [
+          "#8A84A8",
+          "#F65373",
+          "#07A365",
+          "#B68607",
+          "#5D8BEE",
+          "#F646A6",
+          "#009CB0",
+          "#4A4165"
+        ]
+      }
+    }
+  },
+  "ansiOrder": [
+    "black",
+    "red",
+    "green",
+    "yellow",
+    "blue",
+    "magenta",
+    "cyan",
+    "white"
+  ],
+  "contrast": {
+    "text": 4.5,
+    "ui": 3.0,
+    "textRoles": [
+      "fg",
+      "fgMuted",
+      "accent",
+      "accent2",
+      "info",
+      "warn",
+      "ok",
+      "error",
+      "link"
+    ],
+    "on": [
+      "bg",
+      "surface"
+    ],
+    "uiRoles": [
+      "cursor"
+    ],
+    "selectionText": "fg on selection >= text"
+  },
+  "gradient": {
+    "corona": [
+      "#8F73FF",
+      "#FF4FAE",
+      "#FFC857"
+    ],
+    "activeBorder": {
+      "from": "#8F73FF",
+      "to": "#FF4FAE",
+      "angleDeg": 45
+    }
+  },
+  "font": {
+    "display": "Chakra Petch",
+    "body": "IBM Plex Sans",
+    "mono": "JetBrains Mono"
+  },
+  "proportion": {
+    "voidAndUmbra": 70,
+    "surfaces": 20,
+    "ultraviolet": 7,
+    "accents": 3
+  }
+}

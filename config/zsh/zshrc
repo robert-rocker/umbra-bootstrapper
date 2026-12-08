@@ -1,0 +1,41 @@
+# ~/.zshrc — Umbra cross-OS Zsh entrypoint (Linux, WSL, Omarchy, macOS; ADR 0050)
+# Machine-local overrides go in ~/.zshrc.local (never managed by Umbra).
+
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+
+export EDITOR="nvim"
+export VISUAL="nvim"
+
+if command -v bat >/dev/null 2>&1; then
+  export MANPAGER="bat -l man -p"
+fi
+
+if [ -d "$HOME/.local/bin" ]; then
+  export PATH="$HOME/.local/bin:$PATH"
+fi
+
+# Activate mise universal toolchain when installed (Layer A, ADR 0050).
+if command -v mise >/dev/null 2>&1; then
+  eval "$(mise activate zsh)"
+fi
+
+# Prompt (Starship) and directory jumping (zoxide).
+if command -v starship >/dev/null 2>&1; then
+  eval "$(starship init zsh)"
+fi
+if command -v zoxide >/dev/null 2>&1; then
+  eval "$(zoxide init zsh)"
+fi
+
+# Modular configs under ~/.config/zsh/*.zsh (optional, loaded in order).
+ZSH_MODULE_DIR="$XDG_CONFIG_HOME/zsh"
+for _zsh_module in core fzf colors aliases git bindings plugins dev wsl; do
+  [ -f "$ZSH_MODULE_DIR/${_zsh_module}.zsh" ] && source "$ZSH_MODULE_DIR/${_zsh_module}.zsh"
+done
+unset _zsh_module
+
+# Machine-local overrides (unmanaged exit path).
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
