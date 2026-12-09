@@ -1,6 +1,6 @@
 # Umbra Orchestrator
 
-Takes a JIRA Ticket to a local commit through Gates, and pauses for the operator at the Grill Session and at Plan Approval ([ADR 0054](../../docs/adr/0054-orchestrator-python-langgraph-sqlite.md), [plan](../../docs/plans/consolidation.md) §4). The terms are those of the [glossary](../../CONTEXT.md).
+Takes a JIRA Ticket to a local commit through Gates, and pauses for the operator at the Grill Session and at Plan Approval (ADR 0054; the consolidation plan, §4). The terms are those of the glossary, `CONTEXT.md` at the root of the private repository.
 
 Status: M3.5, code complete; the end-to-end run on the work machine is the operator's (see [First run on the work machine](#first-run-on-the-work-machine)). The Scout Claims Tickets from JIRA, the Coder runs each through every Gate to a local commit, the operator answers the Grill Session and Plan Approval in the browser, and every Attention Event also becomes a Windows toast (work Mode) or an AnyType Task (personal Mode).
 
@@ -31,7 +31,7 @@ umbra orchestrator smoke                              # each Gate's Agent, once
 | Package | Step | What |
 |---|---|---|
 | `settings` | M3.1 | the Mode, `orchestrator.toml`, `secrets.env`, paths |
-| `agents/` | M3.2 | the Agent Adapter: one interface over the headless CLIs ([ADR 0053](../../docs/adr/0053-agents-run-as-headless-clis.md)) |
+| `agents/` | M3.2 | the Agent Adapter: one interface over the headless CLIs (ADR 0053) |
 | `state/db.py` | M3.2 | our schema, WAL, the version table; the contract any UI reads |
 | `coder/` | M3.3 | `graph.py` (the Gates, their interrupts and limits), `worker.py` (runs and resumes Runs), `worktree.py`, `checks.py` (`setup` and `verify`), `prompts.py` |
 | `ui/` | M3.4 | `actions.py` (what a front end may read and write, enforced by an SQLite authorizer), `app.py` (Streamlit, the `ui` extra) |

@@ -1,4 +1,5 @@
-﻿# install.ps1 — thin checksum-verified bootstrapper for Umbra on Windows PowerShell (ADR 0050).
+# install.ps1: thin checksum-verified bootstrapper for Umbra on Windows PowerShell (ADR 0050).
+# ASCII only, with no BOM: `irm | iex` runs it as one string, where a BOM makes line 1 code.
 # Never modifies ExecutionPolicy. Downloads the verified static `umbra.exe` and forwards arguments.
 $ErrorActionPreference = "Stop"
 

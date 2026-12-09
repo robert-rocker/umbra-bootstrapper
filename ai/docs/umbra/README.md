@@ -4,7 +4,7 @@
 
 # What umbra does for your AI tools
 
-`umbra ai` sets up one set of coding rules for Claude Code, GitHub Copilot and Antigravity, and keeps work and personal setups apart. `um` is the same binary as `umbra`, under a shorter name: `um ai status` and `umbra ai status` are the same command (ADR 0058). Notes, tasks and habits are not part of it: since the refocus of 2026-11-30 they live in AnyType ([refocus plan](../plans/refocus.md)).
+`umbra ai` sets up one set of coding rules for Claude Code, GitHub Copilot and Antigravity, and keeps work and personal setups apart. `um` is the same binary as `umbra`, under a shorter name: `um ai status` and `umbra ai status` are the same command (ADR 0058). Notes, tasks and habits are not part of it: since the refocus of 2026-11-30 they live in AnyType (the refocus plan).
 
 ## A short tour
 
@@ -25,13 +25,13 @@ umbra doctor          # the environment, python and uv, and the Agent CLIs on PA
 
 ## Install
 
-`install.sh` at the root of `umbra` installs the `umbra` binary to `~/.local/bin` and links `um` to it, when that name is free or already Umbra's. `umbra ai` runs `python3 -I <ai dir>/tools/umbra_ai.py`; it finds the AI directory through `UM_AI_DIR`, or in the clone the binary was built in:
+The installer of the public mirror, `umbra-bootstrapper`, installs the `umbra` binary to `~/.local/bin`, links `um` to it when that name is free or already Umbra's, and unpacks this AI directory to `~/.local/share/umbra/ai`. `umbra ai` runs `python3 -I <ai dir>/tools/umbra_ai.py`; it finds the AI directory through `UM_AI_DIR`, the clone the binary was built in, or that install:
 
 ```sh
-git clone <umbra> ~/.local/share/umbra/umbra      # private repository; the public mirror comes with M5
-export UM_AI_DIR=~/.local/share/umbra/umbra/ai    # not needed for a binary built inside the clone
+curl -fsSL https://raw.githubusercontent.com/robert-rocker/umbra-bootstrapper/main/install.sh | bash
+export UM_AI_DIR=~/src/umbra/ai    # only to use a clone's AI directory instead
 ```
 
 ## AI tools
 
-`umbra ai` sets up the AI-Standard for Claude Code, Copilot and Antigravity: rules, profiles and routing. It has its own page: the [AI README](../../README.md).
+`umbra ai` sets up the AI-Standard for Claude Code, Copilot and Antigravity: rules, profiles and routing. The rules, and how to change them, are in [the AI-Standard's README](../../standard/README.md).
